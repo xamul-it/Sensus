@@ -44,6 +44,16 @@
       ],
       "versions": [
         {
+          "version": "0.1.1-altro-test",
+          "versionCode": 7,
+          "url": "packages/0x000000E8-0.1.1-altro-test.zip",
+          "size": 43919,
+          "sha256": "8c1d66a041be9fb0e731790c05057247d03fe3ebe548cea04ecd22dd83dbc7d8",
+          "ihu": [
+            "3.2"
+          ]
+        },
+        {
           "version": "0.1.1-tel-test",
           "versionCode": 6,
           "url": "packages/0x000000E8-0.1.1-tel-test.zip",
