@@ -3,9 +3,9 @@
 Repository sperimentale per Homebrew su Volvo Sensus IHU 3.2. In Homebrew:
 **Repositories → Add repository → `xamul-it/Sensus`**.
 
-Contiene Android Auto+ Radio Lab e Sensus Dashboard in versione sperimentale.
+Contiene Android Auto+ Radio Lab, Sensus Dashboard e [start](source/start) in versione sperimentale.
 Le funzioni delle versioni correnti non sono ancora verificate sulla vettura.
-Gli ID `0xE9` e `0xE8` sono provvisori: verificare che siano
+Gli ID `0xE9`, `0xE8` e `0xBC` sono provvisori: verificare che siano
 liberi sulla propria unità prima dell'installazione. Non confermare sostituzioni
 inaspettate di altre app. Il repository non appare in Discover.
 
