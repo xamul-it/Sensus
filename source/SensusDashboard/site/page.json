@@ -1,0 +1,15 @@
+{
+  "tint": "#d7bfff", "ink": "#25124a", "accent": "#5a34a8",
+  "headline": "Sensus Dashboard for your Volvo's Sensus screen",
+  "lead": "Dashboard sperimentale dei dati Sensus.",
+  "hero": {"image": "icons/tile.png", "alt": "The icon of Sensus Dashboard"},
+  "does": [
+    "Shows experimental raw CarSignal and extension bytes after a user request."
+  ],
+  "know": [
+    "**No car has run it yet.** Simulator tests pass; the real Victoria read is unverified and values are not decoded."
+  ],
+  "shots": [],
+  "car": {"3.2": "No report yet", "3.0 and 3.1": "No report yet"},
+  "licence": "MIT"
+}

@@ -1,0 +1,9 @@
+# Explicit user request to read experimental vehicle signals.
+connectRequested() dashboard_connect
+learnSelect(int) learn_select
+learnCapture(int) learn_capture
+learnExport() learn_export
+learnCandidate(int) learn_candidate
+learnConfirm() learn_confirm
+learnAbort() learn_abort
+learnReject() learn_reject

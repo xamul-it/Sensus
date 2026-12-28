@@ -1,0 +1,9 @@
+# A pushed tag v<VersionName> becomes a GitHub release with the package, built and tested by the kit's own workflow. It puts nothing in a store.
+name: Release
+on:
+  push: { tags: ['v*'] }
+permissions: { contents: read }
+jobs:
+  release:
+    permissions: { contents: write }
+    uses: xamul-it/sensus-kit/.github/workflows/release.yml@main
