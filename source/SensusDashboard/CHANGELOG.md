@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1-beta
+
+- Il codice versione 8 rende selezionabili in Homebrew le quattro varianti di categoria con codici da 4 a 7.
+- Le varianti si basano sulla 0.1.1-beta e non includono Learn. Versione non provata in vettura.
+
 ## 0.2.0-beta
 
 - Modalità Learn per porte, finestrini, motore termico, vettura pronta e carburante.

@@ -42,13 +42,13 @@
     {
       "id": "0x000000E8",
       "name": "Sensus Dashboard",
-      "version": "0.2.0-beta",
-      "versionCode": 3,
+      "version": "0.2.1-beta",
+      "versionCode": 8,
       "summary": "Beta Learn guidato: dati grezzi, da verificare in auto",
       "author": "xamul-it",
-      "url": "packages/0x000000E8-0.2.0-beta.zip",
-      "size": 50511,
-      "sha256": "1dc13a864cc00c70b5406dbb1a90d61fe7f28ea2c3395b9918cc37f8ebb83f8e",
+      "url": "packages/0x000000E8-0.2.1-beta.zip",
+      "size": 50513,
+      "sha256": "dd813dc855e214f3c00c00edf849ca490cb2492041904a505ce50d3041cd18b7",
       "ihu": [
         "3.2"
       ],
@@ -89,6 +89,16 @@
           "url": "packages/0x000000E8-0.1.1-nav-test.zip",
           "size": 43917,
           "sha256": "ddab7b6eb4356ac4a556b314848947d0cb47b91d5ab4bb33d500aea3626e10ba",
+          "ihu": [
+            "3.2"
+          ]
+        },
+        {
+          "version": "0.2.0-beta",
+          "versionCode": 3,
+          "url": "packages/0x000000E8-0.2.0-beta.zip",
+          "size": 50511,
+          "sha256": "1dc13a864cc00c70b5406dbb1a90d61fe7f28ea2c3395b9918cc37f8ebb83f8e",
           "ihu": [
             "3.2"
           ]

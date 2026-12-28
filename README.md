@@ -14,7 +14,11 @@ Radio Lab: fork del codice e documentazione nel branch
 Il codice sorgente locale della versione Radio Lab .2 potrebbe essere avanti al
 fork remoto: verificare gli SHA prima di ricostruire o pubblicare una build.
 
-Sensus Dashboard 0.2.0-beta include Learn guidato e export volontario su USB.
+Sensus Dashboard 0.2.1-beta include Learn guidato e export volontario su USB.
 Segnali e candidati non sono validati sulla vettura. Lo snapshot sorgente è in
 [source/SensusDashboard](source/SensusDashboard); vedere la relativa
 [guida Learn](source/SensusDashboard/GUIDA_LEARN.md) e `KIT-REVISION.md`.
+
+In **Installed → Sensus Dashboard → Versions** le varianti nav, audio, tel e altro
+sostituiscono la Dashboard installata. Sono basate sulla 0.1.1-beta senza Learn.
+Per tornare a Learn selezionare la 0.2.1-beta.

@@ -1,7 +1,7 @@
 # Sensus Dashboard
 
 App sperimentale per Sensus IHU 3.2, con lettura avviata esplicitamente
-all'apertura della dashboard. La versione 0.2.0-beta non è ancora stata testata
+all'apertura della dashboard. La versione 0.2.1-beta non è ancora stata testata
 sulla vettura. Il codice non invia comandi alla vettura e non inventa dati se
 l'interfaccia non è disponibile.
 
