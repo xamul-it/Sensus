@@ -44,6 +44,16 @@
       ],
       "versions": [
         {
+          "version": "0.1.1-nav-test",
+          "versionCode": 4,
+          "url": "packages/0x000000E8-0.1.1-nav-test.zip",
+          "size": 43917,
+          "sha256": "ddab7b6eb4356ac4a556b314848947d0cb47b91d5ab4bb33d500aea3626e10ba",
+          "ihu": [
+            "3.2"
+          ]
+        },
+        {
           "version": "0.1.1-beta",
           "versionCode": 2,
           "url": "packages/0x000000E8-0.1.1-beta.zip",
