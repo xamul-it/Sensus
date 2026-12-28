@@ -44,6 +44,16 @@
       ],
       "versions": [
         {
+          "version": "0.1.1-audio-test",
+          "versionCode": 5,
+          "url": "packages/0x000000E8-0.1.1-audio-test.zip",
+          "size": 43918,
+          "sha256": "499319fe46e2afd7866df3f86f1123493c29d2309883aade2c54b16c126ce491",
+          "ihu": [
+            "3.2"
+          ]
+        },
+        {
           "version": "0.1.1-nav-test",
           "versionCode": 4,
           "url": "packages/0x000000E8-0.1.1-nav-test.zip",
