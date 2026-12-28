@@ -44,6 +44,16 @@
       ],
       "versions": [
         {
+          "version": "0.1.1-tel-test",
+          "versionCode": 6,
+          "url": "packages/0x000000E8-0.1.1-tel-test.zip",
+          "size": 43919,
+          "sha256": "ee0d7d55e72ef864706ebebc6307477e6f913e11533151812aea34997b812914",
+          "ihu": [
+            "3.2"
+          ]
+        },
+        {
           "version": "0.1.1-audio-test",
           "versionCode": 5,
           "url": "packages/0x000000E8-0.1.1-audio-test.zip",
