@@ -14,11 +14,16 @@ Radio Lab: fork del codice e documentazione nel branch
 Il codice sorgente locale della versione Radio Lab .2 potrebbe essere avanti al
 fork remoto: verificare gli SHA prima di ricostruire o pubblicare una build.
 
-Sensus Dashboard 0.2.1-beta include Learn guidato e export volontario su USB.
-Segnali e candidati non sono validati sulla vettura. Lo snapshot sorgente è in
-[source/SensusDashboard](source/SensusDashboard); vedere la relativa
-[guida Learn](source/SensusDashboard/GUIDA_LEARN.md) e `KIT-REVISION.md`.
+## Sensus Dashboard
 
-In **Installed → Sensus Dashboard → Versions** le varianti nav, audio, tel e altro
-sostituiscono la Dashboard installata. Sono basate sulla 0.1.1-beta senza Learn.
-Per tornare a Learn selezionare la 0.2.1-beta.
+Una sola app (0xE8). Dopo l'installazione scegli la categoria in **Installed → Sensus Dashboard → Versions** con Homebrew 0.1.16 o successivo.
+
+| Versione | Codice | Categoria |
+|---|---|---|
+| [0.2.2-altro](packages/0x000000E8-0.2.2-altro.zip) | 12 | Altro (predefinita) |
+| [0.2.2-media](packages/0x000000E8-0.2.2-media.zip) | 11 | Multimedia |
+| [0.2.2-tel](packages/0x000000E8-0.2.2-tel.zip) | 10 | Telefonia |
+| [0.2.2-navi](packages/0x000000E8-0.2.2-navi.zip) | 9 | Navigazione |
+
+Tutte includono [Learn](source/SensusDashboard/GUIDA_LEARN.md). Le vecchie 0.1.1 di prova non lo includono.
+Homebrew può proporre la versione 12 come aggiornamento delle altre tre. Installandola si torna ad Altro.

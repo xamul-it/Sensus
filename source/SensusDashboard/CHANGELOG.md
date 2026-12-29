@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+- Stesso pacchetto con Learn. Versioni navi (9), tel (10), media (11), altro (12). Categoria manifest rispettivamente 0, 2, 1, 3. Da provare in auto.
+
 ## 0.2.1-beta
 
 - Il codice versione 8 rende selezionabili in Homebrew le quattro varianti di categoria con codici da 4 a 7.
