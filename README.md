@@ -22,18 +22,3 @@ Segnali e candidati non sono validati sulla vettura. Lo snapshot sorgente è in
 In **Installed → Sensus Dashboard → Versions** le varianti nav, audio, tel e altro
 sostituiscono la Dashboard installata. Sono basate sulla 0.1.1-beta senza Learn.
 Per tornare a Learn selezionare la 0.2.1-beta.
-
-## Installazione diretta delle varianti Dashboard
-
-In **Repositories → Add repository** aggiungi la fonte desiderata. In **Apps**
-cerca Sensus Dashboard. Se è già installata, usa il pulsante delle fonti
-accanto all’app per scegliere la nuova fonte. Le versioni condividono l’ID
-`0xE8` e si sostituiscono a vicenda. Per tornare a Learn scegli la fonte
-principale `xamul-it/Sensus`.
-
-| Categoria | Fonte Homebrew | Pacchetto |
-|---|---|---|
-| Navigazione | `xamul-it/Sensus@main/navi` | [0.1.1-nav-test](navi/0x000000E8-0.1.1-nav-test.zip) |
-| Multimedia | `xamul-it/Sensus@main/media` | [0.1.1-audio-test](media/0x000000E8-0.1.1-audio-test.zip) |
-| Telefonia | `xamul-it/Sensus@main/tel` | [0.1.1-tel-test](tel/0x000000E8-0.1.1-tel-test.zip) |
-| Altro | `xamul-it/Sensus@main/altro` | [0.1.1-altro-test](altro/0x000000E8-0.1.1-altro-test.zip) |
