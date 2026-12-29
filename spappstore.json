@@ -42,17 +42,27 @@
     {
       "id": "0x000000E8",
       "name": "Sensus Dashboard",
-      "version": "0.2.2-media",
-      "versionCode": 11,
-      "summary": "Dashboard Learn. Categoria media. Altre categorie in Installed > Versions.",
+      "version": "0.2.2-altro",
+      "versionCode": 12,
+      "summary": "Dashboard Learn. Categoria altro. Altre categorie in Installed > Versions.",
       "author": "xamul-it",
-      "url": "packages/0x000000E8-0.2.2-media.zip",
-      "size": 50501,
-      "sha256": "7b58a3ace21ceba991bc7a1ebf53dbbb3003b0b8e0a42bf89fab34ea0c7f0f7d",
+      "url": "packages/0x000000E8-0.2.2-altro.zip",
+      "size": 50508,
+      "sha256": "91d6fa3e4a1a94a4e414d7f3379aaab9a55c3715ab9119b05fc9fa96808d3c8e",
       "ihu": [
         "3.2"
       ],
       "versions": [
+        {
+          "version": "0.2.2-media",
+          "versionCode": 11,
+          "url": "packages/0x000000E8-0.2.2-media.zip",
+          "size": 50501,
+          "sha256": "7b58a3ace21ceba991bc7a1ebf53dbbb3003b0b8e0a42bf89fab34ea0c7f0f7d",
+          "ihu": [
+            "3.2"
+          ]
+        },
         {
           "version": "0.2.2-tel",
           "versionCode": 10,
