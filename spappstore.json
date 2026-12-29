@@ -168,15 +168,27 @@
     {
       "id": "0x000000BC",
       "name": "start",
-      "version": "0.1.0-beta",
-      "versionCode": 1,
+      "version": "0.1.1-beta",
+      "versionCode": 2,
       "summary": "Launcher per Android Auto+ Radio Lab.",
       "author": "xamul-it",
-      "url": "packages/0x000000BC-0.1.0-beta.zip",
-      "size": 42921,
-      "sha256": "7e2bf0f8465772da97484fcc2769ca04fca5cc271dfebf3e60ad2c824f10b01b",
+      "url": "packages/0x000000BC-0.1.1-beta.zip",
+      "size": 43129,
+      "sha256": "0a8cb804cdd06f954f87f0ecb66bc1480e3c67c14c5c2218534f3b9fe335d98c",
       "ihu": [
         "3.2"
+      ],
+      "versions": [
+        {
+          "version": "0.1.0-beta",
+          "versionCode": 1,
+          "url": "packages/0x000000BC-0.1.0-beta.zip",
+          "size": 42921,
+          "sha256": "7e2bf0f8465772da97484fcc2769ca04fca5cc271dfebf3e60ad2c824f10b01b",
+          "ihu": [
+            "3.2"
+          ]
+        }
       ]
     }
   ]

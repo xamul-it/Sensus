@@ -22,6 +22,7 @@ Item {
     property int launchState: 0
 
     Rectangle {
+        objectName: "banner"
         x: root.placeX; y: root.placeY - root.banner
         width: root.placeWidth; height: root.banner
         visible: root.banner > 0
@@ -42,8 +43,17 @@ Item {
         Column {
             anchors.centerIn: parent; width: parent.width - 64; spacing: 24
             Text { width: parent.width; text: "ANDROID AUTO+ RADIO LAB"; color: "#edf5fa"; font.pixelSize: 34; horizontalAlignment: Text.AlignHCenter }
-            Text { width: parent.width; text: root.launchState === 1 ? "Richiesta di avvio inviata" : root.launchState === 2 ? "Radio Lab non risulta installato o QtArbiter non ha accettato la richiesta." : "Tocca il pulsante per aprire Radio Lab."; color: "#b3c5ce"; font.pixelSize: 23; wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignHCenter }
-            Button { objectName: "launch"; width: parent.width; height: 110; label: "Avvia Radio Lab"; base: "#176451"; onTapped: root.launchRequested() }
+            Text {
+                objectName: "status"
+                width: parent.width
+                text: root.launchState === 1 ? "Richiesta di avvio inviata. Attendere."
+                    : root.launchState === 2 ? "Radio Lab non risulta installato o QtArbiter non ha accettato la richiesta."
+                    : root.launchState === 3 ? "Radio Lab ha accettato la richiesta di avvio."
+                    : "Tocca il pulsante per aprire Radio Lab."
+                color: "#b3c5ce"; font.pixelSize: 23; wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignHCenter
+            }
+            // while the request is with QtArbiter the button is dimmed and takes no touch
+            Button { objectName: "launch"; live: root.launchState !== 1; width: parent.width; height: 110; label: "Avvia Radio Lab"; base: "#176451"; onTapped: root.launchRequested() }
         }
     }
 }
