@@ -42,17 +42,27 @@
     {
       "id": "0x000000E8",
       "name": "Sensus Dashboard",
-      "version": "0.2.1-beta",
-      "versionCode": 8,
-      "summary": "Beta Learn guidato: dati grezzi, da verificare in auto",
+      "version": "0.2.2-navi",
+      "versionCode": 9,
+      "summary": "Dashboard Learn. Categoria navi. Altre categorie in Installed > Versions.",
       "author": "xamul-it",
-      "url": "packages/0x000000E8-0.2.1-beta.zip",
-      "size": 50513,
-      "sha256": "dd813dc855e214f3c00c00edf849ca490cb2492041904a505ce50d3041cd18b7",
+      "url": "packages/0x000000E8-0.2.2-navi.zip",
+      "size": 50509,
+      "sha256": "76fd39a50bc3d3708854867cb7beb118d36f67552ffd7696dbf1b26b5fbd60ff",
       "ihu": [
         "3.2"
       ],
       "versions": [
+        {
+          "version": "0.2.1-beta",
+          "versionCode": 8,
+          "url": "packages/0x000000E8-0.2.1-beta.zip",
+          "size": 50513,
+          "sha256": "dd813dc855e214f3c00c00edf849ca490cb2492041904a505ce50d3041cd18b7",
+          "ihu": [
+            "3.2"
+          ]
+        },
         {
           "version": "0.1.1-altro-test",
           "versionCode": 7,
