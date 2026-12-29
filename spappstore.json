@@ -42,17 +42,27 @@
     {
       "id": "0x000000E8",
       "name": "Sensus Dashboard",
-      "version": "0.2.2-navi",
-      "versionCode": 9,
-      "summary": "Dashboard Learn. Categoria navi. Altre categorie in Installed > Versions.",
+      "version": "0.2.2-tel",
+      "versionCode": 10,
+      "summary": "Dashboard Learn. Categoria tel. Altre categorie in Installed > Versions.",
       "author": "xamul-it",
-      "url": "packages/0x000000E8-0.2.2-navi.zip",
-      "size": 50509,
-      "sha256": "76fd39a50bc3d3708854867cb7beb118d36f67552ffd7696dbf1b26b5fbd60ff",
+      "url": "packages/0x000000E8-0.2.2-tel.zip",
+      "size": 50505,
+      "sha256": "5bd3793a9d59aded4e037dca30013fb1221246d17cf2b399a52a570f6f3840a4",
       "ihu": [
         "3.2"
       ],
       "versions": [
+        {
+          "version": "0.2.2-navi",
+          "versionCode": 9,
+          "url": "packages/0x000000E8-0.2.2-navi.zip",
+          "size": 50509,
+          "sha256": "76fd39a50bc3d3708854867cb7beb118d36f67552ffd7696dbf1b26b5fbd60ff",
+          "ihu": [
+            "3.2"
+          ]
+        },
         {
           "version": "0.2.1-beta",
           "versionCode": 8,
