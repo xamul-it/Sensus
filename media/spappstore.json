@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "name": "Dashboard Multimedia",
+  "discoverable": false,
+  "apps": [
+    {
+      "id": "0x000000E8",
+      "name": "Sensus Dashboard",
+      "author": "xamul-it",
+      "version": "0.1.1-audio-test",
+      "versionCode": 5,
+      "url": "0x000000E8-0.1.1-audio-test.zip",
+      "size": 43918,
+      "sha256": "499319fe46e2afd7866df3f86f1123493c29d2309883aade2c54b16c126ce491",
+      "ihu": [
+        "3.2"
+      ],
+      "summary": "Dashboard di prova, categoria Multimedia. Sostituisce la Dashboard attuale. Senza Learn."
+    }
+  ]
+}

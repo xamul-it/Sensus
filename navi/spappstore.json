@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "name": "Dashboard Navigazione",
+  "discoverable": false,
+  "apps": [
+    {
+      "id": "0x000000E8",
+      "name": "Sensus Dashboard",
+      "author": "xamul-it",
+      "version": "0.1.1-nav-test",
+      "versionCode": 4,
+      "url": "0x000000E8-0.1.1-nav-test.zip",
+      "size": 43917,
+      "sha256": "ddab7b6eb4356ac4a556b314848947d0cb47b91d5ab4bb33d500aea3626e10ba",
+      "ihu": [
+        "3.2"
+      ],
+      "summary": "Dashboard di prova, categoria Navigazione. Sostituisce la Dashboard attuale. Senza Learn."
+    }
+  ]
+}
