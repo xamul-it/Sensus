@@ -48,16 +48,6 @@
           ]
         },
         {
-          "version": "3.1.0-altro",
-          "versionCode": 37,
-          "url": "packages/0x000000E9-3.1.0-altro.zip",
-          "size": 824145,
-          "sha256": "a8c64807f1e90d101abb56f3d62b67bd1fe7efe2e1a50a731f2259785be3a615",
-          "ihu": [
-            "3.2"
-          ]
-        },
-        {
           "version": "3.1.0-radio-lab.3-startwithcar",
           "versionCode": 33,
           "url": "packages/0x000000E9-3.1.0-radio-lab.3-startwithcar.zip",
