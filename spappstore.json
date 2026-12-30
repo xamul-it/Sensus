@@ -84,7 +84,7 @@
       "name": "Sensus Dashboard",
       "version": "0.2.2-altro",
       "versionCode": 12,
-      "summary": "Dashboard Learn. Categoria altro. Altre categorie in Installed > Versions.",
+      "summary": "Dashboard con Learn: registra i segnali dell'auto e li esporta su USB. Categoria Altro. Consigliata.",
       "author": "xamul-it",
       "url": "packages/0x000000E8-0.2.2-altro.zip",
       "size": 50508,
@@ -101,7 +101,8 @@
           "sha256": "dd813dc855e214f3c00c00edf849ca490cb2492041904a505ce50d3041cd18b7",
           "ihu": [
             "3.2"
-          ]
+          ],
+          "summary": "Dashboard senza Learn: legge solo velocità e marcia. Categoria Altro."
         },
         {
           "version": "0.1.1-altro-test",
@@ -111,7 +112,8 @@
           "sha256": "8c1d66a041be9fb0e731790c05057247d03fe3ebe548cea04ecd22dd83dbc7d8",
           "ihu": [
             "3.2"
-          ]
+          ],
+          "summary": "Dashboard senza Learn: legge solo velocità e marcia. Versione vecchia di prova, categoria Altro."
         },
         {
           "version": "0.2.0-beta",
@@ -121,7 +123,8 @@
           "sha256": "1dc13a864cc00c70b5406dbb1a90d61fe7f28ea2c3395b9918cc37f8ebb83f8e",
           "ihu": [
             "3.2"
-          ]
+          ],
+          "summary": "Dashboard con Learn, versione precedente. Superata da 0.2.2-altro."
         },
         {
           "version": "0.1.1-beta",
@@ -131,7 +134,8 @@
           "sha256": "263f48d91fbd18131a125bd98912f9938675d8ff125b5543991753b9ae718c1c",
           "ihu": [
             "3.2"
-          ]
+          ],
+          "summary": "Dashboard senza Learn: legge solo velocità e marcia."
         },
         {
           "version": "0.1.0-beta",
@@ -141,7 +145,8 @@
           "sha256": "468c76a565444b67b4d98438dc1fabaa70fe75e6aa505bf48e486fea3782e667",
           "ihu": [
             "3.2"
-          ]
+          ],
+          "summary": "Prima lettura dei segnali grezzi. Versione vecchia, da non installare."
         }
       ]
     },
