@@ -190,6 +190,20 @@
           ]
         }
       ]
+    },
+    {
+      "id": "0x000000EA",
+      "name": "Radio Lab Music",
+      "version": "0.1.0-beta",
+      "versionCode": 1,
+      "summary": "Prova in auto: registra nel log i pulsanti. Nessun audio ancora.",
+      "author": "xamul-it",
+      "url": "packages/0x000000EA-0.1.0-beta.zip",
+      "size": 36897,
+      "sha256": "83495cd0c61a1bb3629ad4a7f3a6a155ee026dc6ec077f8852f25b5689b6a0c5",
+      "ihu": [
+        "3.2"
+      ]
     }
   ]
 }
