@@ -94,36 +94,6 @@
       ],
       "versions": [
         {
-          "version": "0.2.2-media",
-          "versionCode": 11,
-          "url": "packages/0x000000E8-0.2.2-media.zip",
-          "size": 50501,
-          "sha256": "7b58a3ace21ceba991bc7a1ebf53dbbb3003b0b8e0a42bf89fab34ea0c7f0f7d",
-          "ihu": [
-            "3.2"
-          ]
-        },
-        {
-          "version": "0.2.2-tel",
-          "versionCode": 10,
-          "url": "packages/0x000000E8-0.2.2-tel.zip",
-          "size": 50505,
-          "sha256": "5bd3793a9d59aded4e037dca30013fb1221246d17cf2b399a52a570f6f3840a4",
-          "ihu": [
-            "3.2"
-          ]
-        },
-        {
-          "version": "0.2.2-navi",
-          "versionCode": 9,
-          "url": "packages/0x000000E8-0.2.2-navi.zip",
-          "size": 50509,
-          "sha256": "76fd39a50bc3d3708854867cb7beb118d36f67552ffd7696dbf1b26b5fbd60ff",
-          "ihu": [
-            "3.2"
-          ]
-        },
-        {
           "version": "0.2.1-beta",
           "versionCode": 8,
           "url": "packages/0x000000E8-0.2.1-beta.zip",
@@ -139,36 +109,6 @@
           "url": "packages/0x000000E8-0.1.1-altro-test.zip",
           "size": 43919,
           "sha256": "8c1d66a041be9fb0e731790c05057247d03fe3ebe548cea04ecd22dd83dbc7d8",
-          "ihu": [
-            "3.2"
-          ]
-        },
-        {
-          "version": "0.1.1-tel-test",
-          "versionCode": 6,
-          "url": "packages/0x000000E8-0.1.1-tel-test.zip",
-          "size": 43919,
-          "sha256": "ee0d7d55e72ef864706ebebc6307477e6f913e11533151812aea34997b812914",
-          "ihu": [
-            "3.2"
-          ]
-        },
-        {
-          "version": "0.1.1-audio-test",
-          "versionCode": 5,
-          "url": "packages/0x000000E8-0.1.1-audio-test.zip",
-          "size": 43918,
-          "sha256": "499319fe46e2afd7866df3f86f1123493c29d2309883aade2c54b16c126ce491",
-          "ihu": [
-            "3.2"
-          ]
-        },
-        {
-          "version": "0.1.1-nav-test",
-          "versionCode": 4,
-          "url": "packages/0x000000E8-0.1.1-nav-test.zip",
-          "size": 43917,
-          "sha256": "ddab7b6eb4356ac4a556b314848947d0cb47b91d5ab4bb33d500aea3626e10ba",
           "ihu": [
             "3.2"
           ]
