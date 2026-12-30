@@ -6,17 +6,57 @@
     {
       "id": "0x000000E9",
       "name": "Android Auto+ Radio Lab",
-      "version": "3.1.0-radio-lab.3-startwithcar",
-      "versionCode": 33,
-      "summary": "Android Auto+ Radio Lab con servizio necessario per Start with car in Homebrew.",
+      "version": "3.1.0-altro",
+      "versionCode": 37,
+      "summary": "Android Auto+ Radio Lab. Categoria Altro (predefinita). Per la musica di Radio Lab Music: impostazione music_share = 1 in settings.txt.",
       "author": "xamul-it",
-      "url": "packages/0x000000E9-3.1.0-radio-lab.3-startwithcar.zip",
-      "size": 1800378,
-      "sha256": "eca630088abb472f7d4db97117264c93dad4c6d26e5a9482db7a1bcf84358790",
+      "url": "packages/0x000000E9-3.1.0-altro.zip",
+      "size": 824145,
+      "sha256": "a8c64807f1e90d101abb56f3d62b67bd1fe7efe2e1a50a731f2259785be3a615",
       "ihu": [
         "3.2"
       ],
       "versions": [
+        {
+          "version": "3.1.0-navi",
+          "versionCode": 34,
+          "url": "packages/0x000000E9-3.1.0-navi.zip",
+          "size": 824134,
+          "sha256": "e8da17c8164bad738a55d25aa3ed5effdd0474e00e21d4b905d0ab24fae55bc6",
+          "ihu": [
+            "3.2"
+          ]
+        },
+        {
+          "version": "3.1.0-media",
+          "versionCode": 35,
+          "url": "packages/0x000000E9-3.1.0-media.zip",
+          "size": 824138,
+          "sha256": "a7a97d967ee59731e35987c88f9fefdcb3b507e56e0b3b1fc9df3477a1304942",
+          "ihu": [
+            "3.2"
+          ]
+        },
+        {
+          "version": "3.1.0-tel",
+          "versionCode": 36,
+          "url": "packages/0x000000E9-3.1.0-tel.zip",
+          "size": 824148,
+          "sha256": "bfe5beee86b2744b863e39d582430a9eceb86117b0b73c7a1758fb41103ad879",
+          "ihu": [
+            "3.2"
+          ]
+        },
+        {
+          "version": "3.1.0-radio-lab.3-startwithcar",
+          "versionCode": 33,
+          "url": "packages/0x000000E9-3.1.0-radio-lab.3-startwithcar.zip",
+          "size": 1800378,
+          "sha256": "eca630088abb472f7d4db97117264c93dad4c6d26e5a9482db7a1bcf84358790",
+          "ihu": [
+            "3.2"
+          ]
+        },
         {
           "version": "3.1.0-radio-lab.2",
           "versionCode": 32,
@@ -194,15 +234,27 @@
     {
       "id": "0x000000EA",
       "name": "Radio Lab Music",
-      "version": "0.1.0-beta",
-      "versionCode": 1,
-      "summary": "Prova in auto: registra nel log i pulsanti. Nessun audio ancora.",
+      "version": "musica-2",
+      "versionCode": 2,
+      "summary": "Musica di Radio Lab, categoria Multimedia. Richiede Radio Lab con music_share = 1. Pulsanti Indietro, Play/Pausa, Avanti.",
       "author": "xamul-it",
-      "url": "packages/0x000000EA-0.1.0-beta.zip",
-      "size": 36897,
-      "sha256": "83495cd0c61a1bb3629ad4a7f3a6a155ee026dc6ec077f8852f25b5689b6a0c5",
+      "url": "packages/0x000000EA-musica-2.zip",
+      "size": 38830,
+      "sha256": "51c39b6d0d511a1c1f0dfc57351959c2027bd8f87c03475671ae1c3e59a79cf7",
       "ihu": [
         "3.2"
+      ],
+      "versions": [
+        {
+          "version": "0.1.0-beta",
+          "versionCode": 1,
+          "url": "packages/0x000000EA-0.1.0-beta.zip",
+          "size": 36897,
+          "sha256": "83495cd0c61a1bb3629ad4a7f3a6a155ee026dc6ec077f8852f25b5689b6a0c5",
+          "ihu": [
+            "3.2"
+          ]
+        }
       ]
     }
   ]
