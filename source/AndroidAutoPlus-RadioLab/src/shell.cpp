@@ -582,10 +582,6 @@ AutoShell *shell_start(QQuickView *view)
     SystemUI_StartUpInfo st = sysui->requestGetStartUpInformation();
     category_startup = st.appCategory <= 3 ? (int)st.appCategory : -1;
     LOG("[view] start-up info: resume=%u category=%u audio=%u", st.isResume, st.appCategory, st.audioPriority);
-    {                                                   /* Sensus reads the manifest at its own start and at this one. Back to Altro now, so that the next start of Sensus lists the app */
-      int now = lab_manifest_value("ApplicationCategory");
-      if (now >= 0 && now != 3) { int ok = lab_manifest_set_category(3); LOG("[view] manifest category was %d: set to 3 (Altro) for the next start of Sensus, %s", now, ok ? "done" : "failed"); }
-    }
     if (st.isResume & 0xFF) shell->startedByCar("started by the car");      /* one byte; the others are not set by the unit */
     sysui->requestSwitchImageOperationOnTile(true);
   }

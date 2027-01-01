@@ -29,15 +29,14 @@ manifest after validating it. A failed write must be investigated before
 relying on the chosen category.
 
 **Working thesis (not yet verified on a car):** Sensus reads `ApplicationCategory`
-at two moments: when Sensus starts, and when an app starts. Sensus places the app
-in the zone of the category it reads, and the app does not appear in the home
-menu for a category other than 3 (Altro). So the app sets its own category back
-to 3 at every start, after Sensus has read it (`src/shell.cpp`, `shell_start`).
-Then the next start of Sensus lists the app again. The intended use of Navi is:
-choose it, confirm, start the app: Sensus reads Navi and opens the app in the
-navigation zone; the app then writes 3 back. What remains to verify in a car:
-that the menu at the next Sensus start shows the app under Altro, and that the
-app opened through Navi stays in the navigation zone.
+at two moments: when Sensus starts, and when an app starts. The Audio page asks
+for the category (`data\category-next`); when the app has closed, the service
+(`AAProdigyService.exe`) writes it into `app\ManifestFile.ini` and logs the result
+in `data\logs\view-service.log`. The app no longer resets the category at start, so
+the chosen category stays until it is changed again. What remains to verify in a car:
+that the service writes the category after the app closes, that Sensus lists the app
+in the chosen zone at its next start, and whether the app is still shown in the menu
+for a category other than 3 (Altro).
 The Log page has a button **Copy logs to USB**: it copies every shared log file of
 the app (`\HDD3\homebrew\logs\AAProdigyRadioLab\*.log`: view.log and the numbered ones)
 into `\UHnn\AAProdigyRadioLab\` on each stick. Nothing is deleted on the stick or in the unit.

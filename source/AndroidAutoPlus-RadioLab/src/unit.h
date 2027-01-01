@@ -165,7 +165,6 @@ void sound_quiet(void);                                /* the session is over */
 extern volatile int sound_ours;
 extern volatile int sound_priority_reported, sound_priority_manifest;
 int lab_manifest_value(const char *key);
-int lab_manifest_set_category(int value);
 int lab_category_request(int value);          /* the app only asks: the service writes it when the app has closed */
 int log_copy_to_sticks(wchar_t *text, int cap);      /* log.c: the button "Copy logs to USB" */
 int sound_mic_ours(void);                              /* 0: the car has it, or has taken it back */
