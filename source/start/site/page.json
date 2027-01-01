@@ -1,0 +1,15 @@
+{
+  "tint": "#d7bfff", "ink": "#25124a", "accent": "#5a34a8",
+  "headline": "Start for your Volvo's Sensus screen",
+  "lead": "Apre Android Auto+ Radio Lab.",
+  "hero": {"image": "icons/tile.png", "alt": "The icon of Start"},
+  "does": [
+    "Say here what the app does, one point a line."
+  ],
+  "know": [
+    "**No car has run it yet.** It has run in a PC simulator only."
+  ],
+  "shots": [],
+  "car": {"3.2": "No report yet", "3.0 and 3.1": "No report yet"},
+  "licence": "MIT"
+}

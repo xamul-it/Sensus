@@ -1,0 +1,9 @@
+[submodule "source/radio-lab-music/kit"]
+	path = source/radio-lab-music/kit
+	url = https://github.com/AYastrebov/sensus-kit
+[submodule "source/start/kit"]
+	path = source/start/kit
+	url = https://github.com/AYastrebov/sensus-kit
+[submodule "source/SensusDashboard/kit"]
+	path = source/SensusDashboard/kit
+	url = https://github.com/AYastrebov/sensus-kit

@@ -1,16 +1,28 @@
-# start 0.1.0-beta
+# Start for the Sensus
 
-Sorgente del launcher 0xBC per Sensus IHU 3.2, revisione 58107a57e1754e2d7c84319d8a0315c8bbed498f.
-Installa Android Auto+ Radio Lab e start da Homebrew (xamul-it/Sensus).
-Apri start e tocca **Avvia Radio Lab** per richiedere a QtArbiter di aprire 0xE9.
-La richiesta accettata non conferma che la schermata sia visibile. Non provato in auto.
+Apre Android Auto+ Radio Lab. For the Volvo Sensus head unit (IHU, Windows Embedded Compact 7 with Qt 5.1).
 
-Per compilare da questa cartella con clang, lld, LLVM, Python 3, make e zip
+**0.1.0-beta, simulator only.** Nobody has tried it in a car yet.
 
-```sh
-git clone https://github.com/AYastrebov/sensus-kit kit
-git -C kit checkout 731d7882183613a4e47905af45b641b7551ff540
-make dist
-```
+> [!CAUTION]
+> Unofficial software can damage the head unit; you use this at your own risk. Do not use it while driving.
 
-[Pacchetto Homebrew](../../packages/0x000000BC-0.1.0-beta.zip)
+## Install
+
+With [Homebrew](https://github.com/aaayd/SPAppstore) on the unit: **Repositories**, **Add repository**, type `xamul-it/sensus-apps`, **Add**, then the **Branch** button under it and `beta`. Then **Apps**, **Start**, **Install**, while parked.
+The package of each version is also on the [releases](../../releases) page, as the zip that Homebrew takes. [What changed in each version](CHANGELOG.md).
+
+## Building
+
+Linux with clang, lld, llvm, make and uv; ImageMagick for the icons.
+
+    git clone --recursive https://github.com/xamul-it/start
+    make test          builds, then runs it in the simulator: every line must say PASS
+    make run           by hand in the simulator
+    make dist          dist/: the package as a zip
+
+The build, the view program and the simulator are [sensus-kit](https://github.com/xamul-it/sensus-kit), pinned in `kit/`.
+
+## Licences
+
+This app: MIT, `LICENSE`. Other people's parts: `THIRD-PARTY.md`.

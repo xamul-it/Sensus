@@ -1,0 +1,4 @@
+# What main.qml tells the program: a signal of its root, and the C function in host/ that it calls (kit/tools/ihu-slots.py).
+# Arguments are int or QString; a QString comes as (const wchar_t *text, int length).
+buttonRequested(int)   button_send
+copyLogsRequested()   logs_copy_button

@@ -19,7 +19,9 @@ Item {
 
     // The app's own. What the page tells the program is a signal named in host/page.def; what the program tells the page is a property.
     signal launchRequested()
+    signal copyLogsRequested()
     property int launchState: 0
+    property string stickStatus: ""
 
     Rectangle {
         objectName: "banner"
@@ -54,6 +56,8 @@ Item {
             }
             // while the request is with QtArbiter the button is dimmed and takes no touch
             Button { objectName: "launch"; live: root.launchState !== 1; width: parent.width; height: 110; label: "Avvia Radio Lab"; base: "#176451"; onTapped: root.launchRequested() }
+            Button { objectName: "copyLogs"; width: parent.width; height: 90; label: "Copy logs to USB"; onTapped: root.copyLogsRequested() }
+            Text { objectName: "stickStatus"; width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap; font.pixelSize: 22; color: "#b3c5ce"; text: root.stickStatus }
         }
     }
 }

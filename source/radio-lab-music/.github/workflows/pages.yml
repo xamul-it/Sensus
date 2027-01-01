@@ -1,0 +1,11 @@
+# The landing page, https://<owner>.github.io/<repository>/: made by the kit from app.conf, site/page.json and the pictures it names.
+# Once: in the repository's Settings, Pages, choose the source "GitHub Actions". `make site` makes it in build/site to look at.
+name: Pages
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  pages:
+    permissions: { contents: read, pages: write, id-token: write }
+    uses: xamul-it/sensus-kit/.github/workflows/pages.yml@main
