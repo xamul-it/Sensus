@@ -52,16 +52,6 @@
           ]
         },
         {
-          "version": "3.1.0-tel",
-          "versionCode": 40,
-          "url": "packages/0x000000E9-3.1.0-tel.zip",
-          "size": 824173,
-          "sha256": "86ab6ca02e7ced9efcf8d323ed0f5a4218e92ef45cab71fbcc2bef33dfaf845b",
-          "ihu": [
-            "3.2"
-          ]
-        },
-        {
           "version": "3.1.0-radio-lab.3-startwithcar",
           "versionCode": 33,
           "url": "packages/0x000000E9-3.1.0-radio-lab.3-startwithcar.zip",
