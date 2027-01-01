@@ -3,27 +3,15 @@
 Repository sperimentale per Homebrew su Volvo Sensus IHU 3.2. In Homebrew:
 **Repositories → Add repository → `xamul-it/Sensus`**.
 
-Contiene Android Auto+ Radio Lab, Sensus Dashboard e [start](source/start) in versione sperimentale.
+Questo branch (`main`) contiene solo **Android Auto+ Radio Lab**. Gli altri app (Sensus Dashboard, start, Radio Lab Music) sono nel branch [`beta`](https://github.com/xamul-it/Sensus/tree/beta), con i loro pacchetti e sorgenti.
+
 Le funzioni delle versioni correnti non sono ancora verificate sulla vettura.
-Gli ID `0xE9`, `0xE8` e `0xBC` sono provvisori: verificare che siano
-liberi sulla propria unità prima dell'installazione. Non confermare sostituzioni
-inaspettate di altre app. Il repository non appare in Discover.
+L'ID `0xE9` è provvisorio: verificare che sia libero sulla propria unità prima dell'installazione. Non confermare sostituzioni inaspettate di altre app. Il repository non appare in Discover.
 
-Radio Lab: fork del codice e documentazione nel branch
-[xamul-it/SensusAndroidAutoPlus@radio-lab](https://github.com/xamul-it/SensusAndroidAutoPlus/tree/radio-lab).
-Il codice sorgente locale della versione Radio Lab .2 potrebbe essere avanti al
-fork remoto: verificare gli SHA prima di ricostruire o pubblicare una build.
+## Android Auto+ Radio Lab
 
-## Sensus Dashboard
+Sorgente in [source/AndroidAutoPlus-RadioLab](source/AndroidAutoPlus-RadioLab), documentazione di ripresa in [source/RIPRESA-AndroidAutoPlus-RadioLab.md](source/RIPRESA-AndroidAutoPlus-RadioLab.md). Il codice è anche nel fork [xamul-it/SensusAndroidAutoPlus@radio-lab](https://github.com/xamul-it/SensusAndroidAutoPlus/tree/radio-lab).
 
-Una sola app (0xE8). Dopo l'installazione scegli la categoria in **Installed → Sensus Dashboard → Versions** con Homebrew 0.1.16 o successivo.
+Il sorgente in questo repository può essere avanti al fork: verificare gli SHA prima di ricostruire o pubblicare una build.
 
-| Versione | Codice | Categoria |
-|---|---|---|
-| [0.2.2-altro](packages/0x000000E8-0.2.2-altro.zip) | 12 | Altro (predefinita) |
-| [0.2.2-media](packages/0x000000E8-0.2.2-media.zip) | 11 | Multimedia |
-| [0.2.2-tel](packages/0x000000E8-0.2.2-tel.zip) | 10 | Telefonia |
-| [0.2.2-navi](packages/0x000000E8-0.2.2-navi.zip) | 9 | Navigazione |
-
-Tutte includono [Learn](source/SensusDashboard/GUIDA_LEARN.md). Le vecchie 0.1.1 di prova non lo includono.
-Homebrew può proporre la versione 12 come aggiornamento delle altre tre. Installandola si torna ad Altro.
+Gli ID degli app sono nel file [IDS.md](IDS.md).
