@@ -227,7 +227,7 @@ static void request_restart(void)
     case 16: if (v < 0 || v > 1) return; g_set.radio_guidance = v; break;
     case 17:
       if (v < 0 || v > 3) return;
-      set("categoryWrite", lab_manifest_set_category(v) ? 1 : -1);
+      set("categoryWrite", lab_category_request(v) ? 1 : -1);
       showSettings();
       return;
     case 18: if (v < 0 || v > 1) return; g_set.music_share = v; break;

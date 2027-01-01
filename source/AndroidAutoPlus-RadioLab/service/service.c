@@ -19,9 +19,10 @@
 #include <ihu/ihu.h>
 #include "util.h"
 #include "../ihu/thread.h"
+#include "../src/labmanifest.h"
 
 enum { CONNECTED = 0x80002024u, RESET = 0x00222008u, ROUND = 250 };
-static wchar_t data[300];
+static wchar_t data[300], pkg[260];                     /* pkg: the package folder, with its \\ */
 static HANDLE aoa = INVALID_HANDLE_VALUE, events[3], held, ours, burnt;    /* burnt: set when an earlier reset has gone wrong */
 static int take_over = 1, from_car_start;
 
@@ -92,6 +93,59 @@ static int view_runs(void)
   int there = h && GetLastError() == 183;
   if (h) CloseHandle(h);
   return there;
+}
+
+/* ---- the Audio category: the app asks (data\\category-next, one digit); once the app has closed, this writes it into
+ * ManifestFile.ini in place, checks it, and says what happened in view-service.log ---- */
+static int category_write(int value)
+{
+  wchar_t path[320];
+  DWORD n = 0, got = 0, put = 0;
+  unsigned char current[2], digit;
+  wsprintfW(path, L"%sapp\\ManifestFile.ini", pkg);   /* the app's folder is app\\ under the package folder */
+  unsigned char *p = (unsigned char *)ihu_read_file(path, &n);
+  int found = lab_category_offset(p, n);
+  if (found < 0) { if (p) ihu_free(p); return 0; }
+  DWORD pos = (DWORD)found;
+  digit = (unsigned char)('0' + value);
+  HANDLE h = CreateFileW(path, GENERIC_READ | GENERIC_WRITE, 0, 0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
+  if (h == INVALID_HANDLE_VALUE) { ihu_free(p); return 0; }
+  int ok = GetFileSize(h, 0) == n && SetFilePointer(h, (LONG)pos, 0, FILE_BEGIN) == pos &&
+           ReadFile(h, current, 2, &got, 0) && got == 2 && current[0] == p[pos] && current[1] == 0;
+  if (ok && current[0] != digit) {
+    ok = SetFilePointer(h, (LONG)pos, 0, FILE_BEGIN) == pos && WriteFile(h, &digit, 1, &put, 0) && put == 1 && FlushFileBuffers(h);
+    if (ok) { got = 0; ok = SetFilePointer(h, (LONG)pos, 0, FILE_BEGIN) == pos && ReadFile(h, current, 2, &got, 0) && got == 2 && current[0] == digit && current[1] == 0; }
+  }
+  CloseHandle(h);
+  ihu_free(p);
+  return ok;
+}
+
+static void category_apply(void)
+{
+  wchar_t w[320];
+  DWORD n = 0;
+  char *t;
+  int value = -1;
+  wsprintfW(w, L"%scategory-next", data);
+  if (!ihu_file_exists(w)) return;
+  t = ihu_read_file(w, &n);
+  DeleteFileW(w);                                     /* one try only: a failed write is logged, not retried forever */
+  if (t && n >= 1 && t[0] >= '0' && t[0] <= '3') value = t[0] - '0';
+  if (t) ihu_free(t);
+  if (value < 0) { say("category request not understood"); return; }
+  say("the app asked for category %d: %s", value, category_write(value) ? "written to ManifestFile.ini" : "NOT written");
+}
+
+/* while the app is closed: apply what it asked for */
+static DWORD category_keeper(void *unused)
+{
+  (void)unused;
+  for (;;) {
+    Sleep(2000);
+    if (!view_runs()) category_apply();
+  }
+  return 0;
 }
 
 static int went_wrong(void)                            /* a reset, here or in the app, after which that program had no time to say that all is well */
@@ -197,6 +251,7 @@ int ihu_main(void)
   if (n > 0) n--;
   while (n > 0 && me[n - 1] != L'\\') n--;
   me[n] = 0;
+  wsprintfW(pkg, L"%s", me);
   wsprintfW(data, L"%sdata", me);
   CreateDirectoryW(data, 0);
   wsprintfW(data, L"%sdata\\logs", me);
@@ -214,6 +269,8 @@ int ihu_main(void)
   HANDLE th = ihu_thread(0x10000, keeper, 0, 0x10000 /* STACK_SIZE_PARAM_IS_A_RESERVATION */, &id);
   int (*urgent)(HANDLE, int) = GetProcAddressW(LoadLibraryW(L"coredll.dll"), L"CeSetThreadPriority");
   if (th && urgent) urgent(th, 100);                   /* as the app's listener: before the car's own */
+  DWORD cid = 0;
+  ihu_thread(0x10000, category_keeper, 0, 0x10000, &cid);
   int r = qt.exec();
   if (reset_at) mark(0);                               /* in good order */
   say("asked to leave: %d", r);

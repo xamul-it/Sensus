@@ -107,12 +107,11 @@ def package(old=False, start_with_car=False):
     """Build regular, IHU 3.0, or Start with car package."""
     exe, service = program()
     conf = dict(CONF, **manifest.read_conf(os.path.join(HERE, "app-3.0.conf"))) if old else dict(CONF)
-    if start_with_car:
-        conf["ServiceProcess1"] = SERVICE
+    conf["ServiceProcess1"] = SERVICE                  # always: it writes the Audio category once the app has closed
     pkg = os.path.join(OUT, "pkg-start-with-car" if start_with_car else "pkg-3.0" if old else "pkg")
     shutil.rmtree(pkg, ignore_errors=True)
     shutil.copytree(os.path.join(HERE, "qml"), os.path.join(pkg, "qml"))
-    for f in glob.glob(os.path.join(HERE, "assets", "*.png")) + [exe] + [service] * (old or start_with_car) + [os.path.join(HERE, "LICENSE"), os.path.join(HERE, "THIRD-PARTY.md")]:
+    for f in glob.glob(os.path.join(HERE, "assets", "*.png")) + [exe] + [service] + [os.path.join(HERE, "LICENSE"), os.path.join(HERE, "THIRD-PARTY.md")]:
         shutil.copy(f, pkg)
     for f in ("default-cert.pem", "default-key.pem"):    # the built-in head unit identity (aasdk's public pair), so the app works with nothing from the user
         shutil.copy(os.path.join(HERE, "assets", f), pkg)

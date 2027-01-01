@@ -424,7 +424,7 @@ Item {
                     spacing: 16
                     Press { width: 294; label: plane.asking === 2 ? "Later" : "Cancel"; onHit: plane.asking = 0 }
                     Press { width: 294; strong: true; label: plane.asking === 1 ? "Use this size" : plane.asking === 3 ? "Turn on anyway" : plane.asking === 4 ? "Confirm and exit" : "Reconnect"
-                            onHit: { if (plane.asking === 1) plane.pickDpi(); else if (plane.asking === 3) plane.mapsOn(); else if (plane.asking === 4) { plane.asking = 0; plane.command(17, plane.pendingCategory); plane.command(19, 0); Qt.quit(); } else plane.connectAnew(); } }
+                            onHit: { if (plane.asking === 1) plane.pickDpi(); else if (plane.asking === 3) plane.mapsOn(); else if (plane.asking === 4) { plane.asking = 0; plane.command(17, plane.pendingCategory); Qt.quit(); } else plane.connectAnew(); } }
                 }
             }
         }

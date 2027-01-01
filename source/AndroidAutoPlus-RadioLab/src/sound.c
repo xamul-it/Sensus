@@ -72,6 +72,23 @@ int lab_manifest_set_category(int value)
   return ok;
 }
 
+/* The Audio page asks for a category: the digit goes to data\category-next. The service (AAProdigyService.exe) writes it into
+ * ManifestFile.ini once the app has closed, so that nothing is written under a running app. */
+int lab_category_request(int value)
+{
+  wchar_t path[320]; DWORD put = 0;
+  char digit;
+  if (value < 0 || value > 3) return 0;
+  digit = (char)('0' + value);
+  wsprintfW(path, L"%scategory-next", g_data);        /* g_data: the package's data folder, the one the service reads */
+  HANDLE h = CreateFileW(path, GENERIC_WRITE, 0, 0, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, 0);
+  if (h == INVALID_HANDLE_VALUE) { LOG("[lab] category %d: request not saved (no file)", value); return 0; }
+  int ok = WriteFile(h, &digit, 1, &put, 0) && put == 1 && FlushFileBuffers(h);
+  CloseHandle(h);
+  LOG("[lab] category %d asked: the service writes it when the app has closed, %s", value, ok ? "saved" : "NOT saved");
+  return ok;
+}
+
 /* ---- what has come from the phone ---- */
 #define RING 262144u                                   /* samples; a power of two */
 typedef struct { short s[RING]; volatile u32 in, out; u32 pos, lost, gaps; int playing; volatile int on; volatile u32 last; } ring;
