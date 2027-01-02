@@ -20,10 +20,11 @@ Una sola app (0xE8). Dopo l'installazione scegli la categoria in **Installed →
 
 | Versione | Codice | Categoria |
 |---|---|---|
-| [0.2.2-altro](packages/0x000000E8-0.2.2-altro.zip) | 12 | Altro (predefinita) |
+| [0.3.0-beta](packages/0x000000E8-0.3.0-beta.zip) | 13 | Altro (predefinita) |
+| [0.2.2-altro](packages/0x000000E8-0.2.2-altro.zip) | 12 | Altro |
 | [0.2.2-media](packages/0x000000E8-0.2.2-media.zip) | 11 | Multimedia |
 | [0.2.2-tel](packages/0x000000E8-0.2.2-tel.zip) | 10 | Telefonia |
 | [0.2.2-navi](packages/0x000000E8-0.2.2-navi.zip) | 9 | Navigazione |
 
-Tutte includono [Learn](source/SensusDashboard/GUIDA_LEARN.md). Le vecchie 0.1.1 di prova non lo includono.
+Tutte includono [Learn](source/SensusDashboard/LEARN_GUIDE.md). Le vecchie 0.1.1 di prova non lo includono.
 Homebrew può proporre la versione 12 come aggiornamento delle altre tre. Installandola si torna ad Altro.

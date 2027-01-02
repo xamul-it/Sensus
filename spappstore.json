@@ -124,17 +124,31 @@
     {
       "id": "0x000000E8",
       "name": "Sensus Dashboard",
-      "version": "0.2.2-altro",
-      "versionCode": 12,
-      "summary": "Dashboard con Learn: registra i segnali dell'auto e li esporta su USB. Categoria Altro. Consigliata.",
+      "version": "0.3.0-beta",
+      "versionCode": 13,
+      "summary": "Beta, not yet tried in a car. Experimental Sensus data dashboard: vehicle status for doors, windows, engine and ready-to-drive once mapped with Learn.",
       "author": "xamul-it",
-      "url": "packages/0x000000E8-0.2.2-altro.zip",
-      "size": 50508,
-      "sha256": "91d6fa3e4a1a94a4e414d7f3379aaab9a55c3715ab9119b05fc9fa96808d3c8e",
+      "url": "packages/0x000000E8-0.3.0-beta.zip",
+      "size": 51473,
+      "sha256": "396e34636e63c3f23eccdec52ca9b47f110faaa2057ec865e2455a46e6dbcbaf",
       "ihu": [
         "3.2"
       ],
       "versions": [
+        {
+          "id": "0x000000E8",
+          "name": "Sensus Dashboard",
+          "version": "0.2.2-altro",
+          "versionCode": 12,
+          "summary": "Dashboard con Learn: registra i segnali dell'auto e li esporta su USB. Categoria Altro. Consigliata.",
+          "author": "xamul-it",
+          "url": "packages/0x000000E8-0.2.2-altro.zip",
+          "size": 50508,
+          "sha256": "91d6fa3e4a1a94a4e414d7f3379aaab9a55c3715ab9119b05fc9fa96808d3c8e",
+          "ihu": [
+            "3.2"
+          ]
+        },
         {
           "version": "0.2.1-beta",
           "versionCode": 8,

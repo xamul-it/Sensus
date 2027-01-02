@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0-beta
 
 - Learn is now two recorded states plus a visual check: record the first state, record the second, then confirm the candidate that follows the signal on the car.
 - The main screen shows the status of the four doors, the two front windows, the engine and ready-to-drive: OPEN / CLOSED (or OFF / RUNNING, NOT READY / READY) once mapped, otherwise To map.
