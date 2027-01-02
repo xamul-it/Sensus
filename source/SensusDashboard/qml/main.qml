@@ -129,15 +129,61 @@ Item {
                             anchors { fill: parent; margins: 16 }
                             spacing: 2
                             Text { text: "Vehicle status"; color: "#92d8c1"; font.pixelSize: 23 }
-                            Repeater {
-                                model: 8
-                                Item {
-                                    width: parent.width; height: 40
-                                    Text { anchors { left: parent.left; verticalCenter: parent.verticalCenter }
-                                        text: root.sensorNames[index]; color: "#e5f1f5"; font.pixelSize: 21 }
-                                    Text { objectName: "state" + index; anchors { right: parent.right; verticalCenter: parent.verticalCenter }
-                                        text: root.stateText(index); color: root.stateColor(index); font.pixelSize: 21 }
-                                }
+                            Item {
+                                width: parent.width; height: 40
+                                Text { anchors { left: parent.left; verticalCenter: parent.verticalCenter }
+                                    text: "Driver door"; color: "#e5f1f5"; font.pixelSize: 21 }
+                                Text { objectName: "state0"; anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                                    text: root.stateText(0); color: root.stateColor(0); font.pixelSize: 21 }
+                            }
+                            Item {
+                                width: parent.width; height: 40
+                                Text { anchors { left: parent.left; verticalCenter: parent.verticalCenter }
+                                    text: "Passenger door"; color: "#e5f1f5"; font.pixelSize: 21 }
+                                Text { objectName: "state1"; anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                                    text: root.stateText(1); color: root.stateColor(1); font.pixelSize: 21 }
+                            }
+                            Item {
+                                width: parent.width; height: 40
+                                Text { anchors { left: parent.left; verticalCenter: parent.verticalCenter }
+                                    text: "Rear left door"; color: "#e5f1f5"; font.pixelSize: 21 }
+                                Text { objectName: "state2"; anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                                    text: root.stateText(2); color: root.stateColor(2); font.pixelSize: 21 }
+                            }
+                            Item {
+                                width: parent.width; height: 40
+                                Text { anchors { left: parent.left; verticalCenter: parent.verticalCenter }
+                                    text: "Rear right door"; color: "#e5f1f5"; font.pixelSize: 21 }
+                                Text { objectName: "state3"; anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                                    text: root.stateText(3); color: root.stateColor(3); font.pixelSize: 21 }
+                            }
+                            Item {
+                                width: parent.width; height: 40
+                                Text { anchors { left: parent.left; verticalCenter: parent.verticalCenter }
+                                    text: "Driver window"; color: "#e5f1f5"; font.pixelSize: 21 }
+                                Text { objectName: "state4"; anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                                    text: root.stateText(4); color: root.stateColor(4); font.pixelSize: 21 }
+                            }
+                            Item {
+                                width: parent.width; height: 40
+                                Text { anchors { left: parent.left; verticalCenter: parent.verticalCenter }
+                                    text: "Passenger window"; color: "#e5f1f5"; font.pixelSize: 21 }
+                                Text { objectName: "state5"; anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                                    text: root.stateText(5); color: root.stateColor(5); font.pixelSize: 21 }
+                            }
+                            Item {
+                                width: parent.width; height: 40
+                                Text { anchors { left: parent.left; verticalCenter: parent.verticalCenter }
+                                    text: "Engine"; color: "#e5f1f5"; font.pixelSize: 21 }
+                                Text { objectName: "state6"; anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                                    text: root.stateText(6); color: root.stateColor(6); font.pixelSize: 21 }
+                            }
+                            Item {
+                                width: parent.width; height: 40
+                                Text { anchors { left: parent.left; verticalCenter: parent.verticalCenter }
+                                    text: "Ready to drive"; color: "#e5f1f5"; font.pixelSize: 21 }
+                                Text { objectName: "state7"; anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                                    text: root.stateText(7); color: root.stateColor(7); font.pixelSize: 21 }
                             }
                             Text { width: parent.width; wrapMode: Text.WordWrap; color: "#b3c5ce"; font.pixelSize: 17
                                 text: "To map: not mapped yet. Open Learn to map it." }
@@ -210,7 +256,7 @@ Item {
                 Button { objectName: "recordSecond"; visible: root.learnSensor < 8 && (root.learnStep === 1 || root.learnStep === 3); width: parent.width; height: 70
                     label: "Record " + root.openWord(root.learnSensor); base: "#176451"; live: root.canRecord(); onTapped: root.learnRecordState(1) }
                 Rectangle { visible: root.learnSensor < 8 && root.learnStep === 2; width: parent.width; height: 120; radius: 12; color: "#1c303c"
-                    Text { anchors { fill: parent; margins: 14 }; wrapMode: Text.WordWrap; color: "#f1f7fa"; font.pixelSize: 21
+                    Text { anchors { fill: parent; margins: 14 } wrapMode: Text.WordWrap; color: "#f1f7fa"; font.pixelSize: 21
                         text: "Candidate " + (root.candidateIndex + 1) + " of " + root.candidateCount + ". Compare the status above with the car: if it matches, confirm. Otherwise go to the next candidate." } }
                 Row {
                     visible: root.learnSensor < 8 && root.learnStep === 2 && root.candidateCount > 1; width: parent.width; spacing: 8
