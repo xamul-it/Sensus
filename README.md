@@ -11,7 +11,7 @@ inaspettate di altre app. Il repository non appare in Discover.
 
 Radio Lab: fork del codice e documentazione nel branch
 [xamul-it/SensusAndroidAutoPlus@radio-lab](https://github.com/xamul-it/SensusAndroidAutoPlus/tree/radio-lab).
-I sorgenti aggiornati sono in [source/AndroidAutoPlus-RadioLab](source/AndroidAutoPlus-RadioLab); il fork remoto non è allineato. Versione corrente: `3.1.0-radio-lab.6-tel`.
+I sorgenti aggiornati sono in [source/AndroidAutoPlus-RadioLab](source/AndroidAutoPlus-RadioLab); il fork remoto non è allineato. Versione corrente: `3.1.0-radio-lab.6-altro` (categoria Altro).
 
 ## Sensus Dashboard
 

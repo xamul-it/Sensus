@@ -9,13 +9,13 @@ Mostrare Android Auto+ a schermo intero mentre FM/DAB può restare attiva, senti
 ## Progetto e pubblicazione
 
 - Sorgente: `Sensus-Homebrew/source/AndroidAutoPlus-RadioLab/`. Originale: `aaayd/SensusAndroidAutoPlus`; non inviare modifiche senza richiesta. Il fork `xamul-it/SensusAndroidAutoPlus@radio-lab` non è allineato.
-- Store: `xamul-it/Sensus`, branch `beta`. Versione corrente `3.1.0-radio-lab.6-tel`, codice 46.
+- Store: `xamul-it/Sensus`, branch `beta`. Versione corrente `3.1.0-radio-lab.6-altro`, codice 47. Resta nell'indice la `.6-tel` (codice 46).
 - PackageID `0xE9`, part number `99535056AA`: provvisori. Originale e variante condividono oggetti di sistema: non eseguirle insieme.
 
 ## Comportamento implementato nella .6
 
 - Pulsante **Esci** nelle pagine Settings e Audio. Non verificato in auto.
-- Manifest: categoria iniziale **2 Telefonia**, priorità audio **2 Navigazione**. Sono proprietà distinte.
+- Manifest: categoria iniziale **3 Altro** (la `.6-tel`: 2 Telefonia), priorità audio **2 Navigazione**. Sono proprietà distinte.
 - Scheda Audio: l'app scrive da sé un byte del manifest e resta aperta. Quando Sensus lo rilegga non è verificato.
 - Nessun servizio nel pacchetto 3.2. L'app non chiede lo schermo intero quando l'auto la avvia o la risveglia.
 - Le richieste di musica vengono rifiutate; per indicazioni e voce si tenta l'uscita Infotainment. Non verificato in auto.

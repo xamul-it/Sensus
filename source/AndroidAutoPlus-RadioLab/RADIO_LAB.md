@@ -1,7 +1,7 @@
 # Android Auto+ Radio Lab — experimental IHU 3.2 app
 
-This experiment, based on upstream commit `3da3109`, defaults to category 2
-(telephone). It declines music focus instead of requesting the entertainment output.
+This experiment, based on upstream commit `3da3109`, defaults to category 3
+(other). It declines music focus instead of requesting the entertainment output.
 Guidance and voice requests try the infotainment output. The original code mixes
 both voice streams there. It is not yet known whether the phone sends calls and
 guidance with compatible focus requests, or whether the unit grants the output

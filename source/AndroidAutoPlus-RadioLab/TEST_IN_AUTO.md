@@ -31,7 +31,7 @@ non è ancora modificabile dall'interfaccia.
 
 ## 3. Navigazione e radio
 
-La build parte con categoria 2 telefono. Nella scheda Audio si può selezionare
+La build predefinita (`-altro`) parte con categoria 3 altro; la `.6-tel` con 2 telefono. Nella scheda Audio si può selezionare
 0 navigazione, 1 multimedia, 2 telefono o 3 altro. Con **Save** l'app scrive il
 manifest e resta aperta: controlla che la riga «manifest» mostri il valore scelto.
 Poi riavvia il Sensus e confronta il manifest con la categoria letta all'avvio. Se
