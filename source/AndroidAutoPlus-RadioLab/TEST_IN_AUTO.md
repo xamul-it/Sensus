@@ -39,6 +39,9 @@ non coincidono, annota il risultato; non assumere che la nuova categoria sia
 attiva. Per ogni categoria provare prima visibilità, navigatore Volvo e HUD.
 Categoria e priorità audio sono parametri diversi: registra entrambi.
 
+Uscita: premi **Esci** e annota se l'app lascia il riquadro, se l'unità la riapre
+e se poi Homebrew riesce ad aggiornarla.
+
 Avvio con l'auto: dopo il riavvio annota se l'app ricompare nel riquadro e se va
 a schermo intero (non deve chiederlo).
 

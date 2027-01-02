@@ -32,6 +32,10 @@ connect the engine's `quit` signal, and an app in a tile keeps running.
 **Not yet verified on a car:** that the write succeeds, and when Sensus reads
 `ApplicationCategory` again (expected: at its next start).
 
+**Exit.** From `.6` the Settings and Audio pages have an **Esci** button that
+ends the program (`QCoreApplication::quit`). Not yet tried in a car, nor is it
+known whether the unit opens the app again by itself.
+
 **Start with the car.** From `.5` the package for 3.2 names no service. The app
 does not ask for full screen when the car starts or wakes it. The unit itself
 may still put back, collapsed, the app that had the tile.

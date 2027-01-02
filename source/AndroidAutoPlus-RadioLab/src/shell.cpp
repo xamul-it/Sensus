@@ -203,6 +203,17 @@ static void request_restart(void)
   LOG("[view] restart: QtArbiter answered %d (0 = accepted)", call.result);
 }
 
+  /* The Exit button: ends the event loop, and main.cpp then gives everything back as usual. Looked up by name, so that a
+   * unit without it still starts the app. */
+  static void quit_app()
+  {
+    HANDLE core = LoadLibraryW(L"Qt5Core.dll");
+    void (*quit)(void) = core ? (void (*)(void))GetProcAddressW(core, L"?quit@QCoreApplication@@SAXXZ") : 0;
+    if (!quit) { LOG("[view] exit: Qt5Core.dll has no QCoreApplication::quit"); return; }
+    LOG("[view] exit asked for");
+    quit();
+  }
+
   /* command(int what, int value) of main.qml */
   void onCommand(void **a)
   {
@@ -232,6 +243,7 @@ static void request_restart(void)
       return;
     case 18: if (v < 0 || v > 1) return; g_set.music_share = v; break;
     case 19: request_restart(); return;
+    case 21: quit_app(); return;
     case 20: { wchar_t t[200]; log_copy_to_sticks(t, 200); char a[400]; int k = 0; while (t[k] && k < 399) { a[k] = t[k] < 128 ? (char)t[k] : '?'; k++; } a[k] = 0; set("stickStatus", a); return; }
     case 13: if (pages != (v != 0)) { pages = v != 0; LOG("[view] %s", pages ? "the pages, with the phone's picture put away" : "back to the phone's picture"); set("pages", pages); show(); } return;
     case 10: if (v == AA_KEY_PLAY_PAUSE || v == AA_KEY_NEXT || v == AA_KEY_PREVIOUS) session_key(v); return;

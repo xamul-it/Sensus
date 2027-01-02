@@ -293,6 +293,7 @@ Item {
             Item {
                 width: parent.width; height: 60
                 Text { anchors.verticalCenter: parent.verticalCenter; text: "Settings"; color: plane.ink; font.pixelSize: 38 }
+                Press { objectName: "exitApp"; x: 190; width: 150; height: 60; label: "Esci"; onHit: plane.command(21, 0) }
                 Press { visible: plane.stage === 6 && plane.videoBad === 0; anchors.right: parent.right; width: 330; height: 60; strong: true; label: "Open Android Auto"; onHit: plane.openPhone() }
             }
             Card {                                 // how Android Auto looks
@@ -320,7 +321,11 @@ Item {
         Column {
             objectName: "audioTests"; visible: plane.leaf === 3
             width: parent.width; spacing: 16
-            Text { text: "Audio test"; color: plane.ink; font.pixelSize: 38 }
+            Item {
+                width: parent.width; height: 60
+                Text { anchors.verticalCenter: parent.verticalCenter; text: "Audio test"; color: plane.ink; font.pixelSize: 38 }
+                Press { objectName: "exitAudio"; anchors.right: parent.right; width: 150; height: 60; label: "Esci"; onHit: plane.command(21, 0) }
+            }
             Flip { objectName: "musicShare"; width: parent.width; height: 110; name: "Condivisione musica"; hint: "Radio Lab Music riceve la musica del telefono"; now: plane.musicShare; onPicked: plane.command(18, value) }
             Card {
                 width: parent.width; height: 275
