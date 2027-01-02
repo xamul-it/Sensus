@@ -227,7 +227,7 @@ static void request_restart(void)
     case 16: if (v < 0 || v > 1) return; g_set.radio_guidance = v; break;
     case 17:
       if (v < 0 || v > 3) return;
-      set("categoryWrite", lab_category_request(v) ? 1 : -1);
+      set("categoryWrite", lab_manifest_set_category(v) ? 1 : -1);
       showSettings();
       return;
     case 18: if (v < 0 || v > 1) return; g_set.music_share = v; break;
@@ -270,12 +270,11 @@ static void request_restart(void)
     return true;
   }
 
-  /* the car has started the app, or woken it: see fullByItself */
+  /* the car has started the app, or woken it: it stays as the unit puts it, full screen is not asked for */
   void startedByCar(const char *why)
   {
-    LOG("[view] %s: full screen by itself is %s", why, g_set.full ? "on" : "off");
-    by_car = true; done = opened = false; asked_closed = asked_open = 0;
-    since = at_since = beats;
+    LOG("[view] %s: full screen is not asked for", why);
+    done = true;
   }
 
   /* the QML is there: show the window if the unit already gave the app its place */

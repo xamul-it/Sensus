@@ -1662,26 +1662,12 @@ def story_18():
 
 
 def story_19():
-    """the car starts the app: collapsed, and full screen is taken back"""
-    global resume, clock_ahead, now
-    resume = 0x32F301; start(2); asks = lambda: len(full_asked)
-    advance(1500); check("collapsed: not at once", asks() == 0); advance(1500); check("then it asks for full screen", asks() == 1 and "started by the car" in the_log(), asks())
-    advance(20000); check("three times, and no more", asks() == 3, asks()); advance(20000); check("also later", asks() == 3, asks())
-    place(3); advance(700); check("opened: not at once", asks() == 3, asks()); advance(1500); check("but a second later", asks() == 4, asks())
-    place(4); advance(4600); place(3); advance(2500); check("taken back after 4.6 s, as seen in a car: asked for again", asks() == 5, asks())
-    place(4); advance(12000); check("it stays", "full screen stays" in the_log()); place(3); advance(15000); check("made small after that, it stays small", asks() == 5, asks())
-    advance(180000); clock_ahead += 7200; advance(3000); check("the unit has slept: asked for again", asks() == 6 and "the unit has slept" in the_log(), asks())
-    advance(1000); emit("finger(int,int,int,int)", 0, 1, 5000, 5000); emit("finger(int,int,int,int)", 1, 1, 5000, 5000); advance(20000); check("a finger in the small view: no more", asks() == 6, asks())
-    clock_ahead += 7200; advance(1300); emit("command(int,int)", 14, 0); advance(15000); s = open(os.path.join(DATA, "settings.txt")).read(); n = asks()
-    check("switched off, and kept", props["fullScreen"] == 0 and "full_screen = 0" in s, s); clock_ahead += 7200; advance(20000); check("it no longer asks", asks() == n, asks() - n)
-
-
-def story_20():
-    """the car starts the app, and full screen is taken back every time"""
-    global resume
-    resume = 1; start(2); advance(1000); place(3); asks = lambda: len(full_asked)
-    for k in range(5): advance(2500); place(4); advance(3000); place(3)
-    advance(20000); check("three times at most", asks() == 3 and "not asked for again" in the_log(), asks())
+    """the car starts or wakes the app: it stays as the unit puts it"""
+    global resume, clock_ahead
+    resume = 0x32F301; start(2); advance(20000)
+    check("full screen is not asked for", not full_asked and "started by the car" in the_log(), len(full_asked))
+    advance(180000); clock_ahead += 7200; advance(20000)
+    check("nor after the unit has slept", not full_asked and "the unit has slept" in the_log(), len(full_asked))
 
 
 def story_21():

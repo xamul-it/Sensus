@@ -8,22 +8,17 @@ Mostrare Android Auto+ a schermo intero mentre FM/DAB può restare attiva, senti
 
 ## Progetto e pubblicazione
 
-- Sorgente locale: `/home/htpc/Progetti/volvo/AndroidAutoPlus-RadioLab`, branch `radio-lab`.
-- Originale: `aaayd/SensusAndroidAutoPlus`. Il fork dell'utente è `xamul-it/SensusAndroidAutoPlus`; non inviare modifiche all'originale senza richiesta.
-- Sorgente locale `8e5c7d0` (selezione categoria); remoto `xamul-it/SensusAndroidAutoPlus@radio-lab` osservato a `d2781fa`: **il commit sorgente è ancora da sincronizzare**. Riverificare prima di un push.
-- Store effettivo: `xamul-it/Sensus`, cartella locale `../Sensus-Homebrew`, branch `main`, indirizzo breve Homebrew `xamul-it/Sensus`. L'indice conteneva `3.1.0-radio-lab.2`, versione numerica `32`, e conservava `.1`; `.2` è stata pubblicata nel commit Homebrew `10312bc`. La cartella `homebrew/` nel fork Radio Lab è una precedente copia dello store: non assumere che sia la fonte corrente.
-- PackageID `0xE9`, part number `99535056AA`: provvisori; non è documentata una verifica completa delle collisioni sulla vettura. Originale e variante condividono alcuni oggetti di sistema: non eseguirle contemporaneamente.
+- Sorgente: `Sensus-Homebrew/source/AndroidAutoPlus-RadioLab/`. Originale: `aaayd/SensusAndroidAutoPlus`; non inviare modifiche senza richiesta. Il fork `xamul-it/SensusAndroidAutoPlus@radio-lab` non è allineato.
+- Store: `xamul-it/Sensus`, branch `beta`. Versione corrente `3.1.0-radio-lab.5-tel`, codice 45.
+- PackageID `0xE9`, part number `99535056AA`: provvisori. Originale e variante condividono oggetti di sistema: non eseguirle insieme.
 
-## Comportamento implementato nella .2
+## Comportamento implementato nella .5
 
-- Categoria iniziale manifest **0 Navigazione**, priorità audio **2 Navigazione**. Categoria e priorità sono proprietà distinte.
-- Scheda Audio: scelta categoria **0 Navigazione, 1 Multimedia, 2 Telefonia, 3 Altro**, con conferma («Restart the program?»); confermando il manifest viene scritto e il programma esce. Il codice controlla il manifest UTF-16LE e scrive un solo byte nel campo categoria. Mostra la categoria nel manifest e il valore comunicato da Sensus all'avvio, con avviso di disallineamento.
-- Tesi in prova (non verificata in auto): Sensus legge il manifest all'avvio di Sensus e all'avvio dell'app. Ad ogni avvio dell'app il manifest viene riportato a 3 Altro, dopo la lettura di Sensus (`src/shell.cpp`, `shell_start`). Così la prossima accensione della vettura mostra l'app in Altro. Per avviare in Navigazione: scegliere Navi, confermare, riaprire l'app.
-- Flag «Condivisione musica» (`music_share`) visibile nella scheda Audio; default 0.
-- Non è ancora dimostrato che QtArbiter rilegga il manifest dopo la semplice riapertura, né quale effetto abbiano le singole categorie su radio, telefono Bluetooth, navigatore Volvo e HUD. Dopo una scelta, riaprire e confrontare i valori; non dichiarare attiva la nuova categoria se non confermata da Sensus. Non forzare un riavvio della centralina senza accordo.
-- Priorità **2 Navigazione** o **3 Telefonia** sono selezionabili al momento della build con `RADIO_LAB_AUDIO_PRIORITY`; non si cambiano dalla schermata. Cambiare categoria non cambia priorità.
-- Le richieste di musica vengono rifiutate; per richieste vocali/indicazioni si tenta l'uscita Infotainment. `guidance_over_radio` è attiva per default. La concessione reale, il mix, le chiamate e il comportamento dell'HUD sono da accertare.
-- Configurazione USB e log usano `AAProdigyRadioLab`, separati dall'originale. Log condiviso: `\\HDD3\\homebrew\\logs\\AAProdigyRadioLab\\view.log`.
+- Manifest: categoria iniziale **2 Telefonia**, priorità audio **2 Navigazione**. Sono proprietà distinte.
+- Scheda Audio: l'app scrive da sé un byte del manifest e resta aperta. Quando Sensus lo rilegga non è verificato.
+- Nessun servizio nel pacchetto 3.2. L'app non chiede lo schermo intero quando l'auto la avvia o la risveglia.
+- Le richieste di musica vengono rifiutate; per indicazioni e voce si tenta l'uscita Infotainment. Non verificato in auto.
+- Log condiviso: `\HDD3\homebrew\logs\AAProdigyRadioLab\view.log`.
 
 ## Verifiche svolte e mancanti
 

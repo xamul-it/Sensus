@@ -1,7 +1,7 @@
 # Android Auto+ Radio Lab — experimental IHU 3.2 app
 
-This experiment, based on upstream commit `3da3109`, defaults to category 0
-and declines music focus instead of requesting the entertainment output.
+This experiment, based on upstream commit `3da3109`, defaults to category 2
+(telephone). It declines music focus instead of requesting the entertainment output.
 Guidance and voice requests try the infotainment output. The original code mixes
 both voice streams there. It is not yet known whether the phone sends calls and
 guidance with compatible focus requests, or whether the unit grants the output
@@ -20,23 +20,23 @@ RADIO_LAB_CATEGORY=2 RADIO_LAB_AUDIO_PRIORITY=3 python build.py package
 `RADIO_LAB_CATEGORY` independently chooses application category: 0 navigation,
 1 media, 2 telephone, 3 other. The Audio page can change the installed app's
 category, and shows the manifest and Sensus startup values. Choosing a category
-asks for confirmation ("Restart the program?"); on confirmation the manifest is
-written, Radio Lab asks QtArbiter to open it again (`RequestActivateQtApplication`
-for 0xE9, the call Homebrew's "Open" uses; logged as `[view] restart: QtArbiter
-answered N`), and the program exits. It is not known yet whether QtArbiter accepts
-a request from an app that is still running, or starts a second copy. It writes one byte in the existing UTF-16LE
-manifest after validating it. A failed write must be investigated before
-relying on the chosen category.
+asks for confirmation; on **Save** the app itself writes one byte of its
+UTF-16LE `ManifestFile.ini`, after validating it, and stays open. A failed write
+is shown on the page. Installing another version replaces the manifest, and with
+it the chosen category.
 
-**Working thesis (not yet verified on a car):** Sensus reads `ApplicationCategory`
-at two moments: when Sensus starts, and when an app starts. The Audio page asks
-for the category (`data\category-next`); when the app has closed, the service
-(`AAProdigyService.exe`) writes it into `app\ManifestFile.ini` and logs the result
-in `data\logs\view-service.log`. The app no longer resets the category at start, so
-the chosen category stays until it is changed again. What remains to verify in a car:
-that the service writes the category after the app closes, that Sensus lists the app
-in the chosen zone at its next start, and whether the app is still shown in the menu
-for a category other than 3 (Altro).
+Up to `.4-tel` the choice was written by the service once the app had closed,
+and it was not saved: `Qt.quit()` does nothing here, as `main.cpp` does not
+connect the engine's `quit` signal, and an app in a tile keeps running.
+
+**Not yet verified on a car:** that the write succeeds, and when Sensus reads
+`ApplicationCategory` again (expected: at its next start).
+
+**Start with the car.** From `.5` the package for 3.2 names no service. The app
+does not ask for full screen when the car starts or wakes it. The unit itself
+may still put back, collapsed, the app that had the tile.
+`python build.py package start-with-car` still adds the service.
+
 The Log page has a button **Copy logs to USB**: it copies every shared log file of
 the app (`\HDD3\homebrew\logs\AAProdigyRadioLab\*.log`: view.log and the numbered ones)
 into `\UHnn\AAProdigyRadioLab\` on each stick. Nothing is deleted on the stick or in the unit.

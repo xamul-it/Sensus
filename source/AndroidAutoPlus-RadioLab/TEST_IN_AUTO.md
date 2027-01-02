@@ -31,15 +31,16 @@ non è ancora modificabile dall'interfaccia.
 
 ## 3. Navigazione e radio
 
-La build parte con categoria 0 navigazione. Nella scheda Audio si può selezionare
-anche 1 multimedia, 2 telefono o 3 altro. La scelta chiede conferma, scrive il
-manifest ed esce dal programma. Ogni avvio del programma riporta il manifest a 3
-altro, dopo che Sensus lo ha letto (tesi da verificare: vedi RADIO_LAB.md). Quindi
-chiudila e riaprila, poi confronta categoria nel manifest e
-valore fornito da Sensus all'avvio. Se non coincidono, annota il risultato; non
-assumere che la nuova categoria sia attiva. Per ogni categoria provare prima
-visibilità, navigatore Volvo e HUD. Categoria e priorità audio sono parametri
-diversi: la priorità non cambia con la categoria; registra entrambi.
+La build parte con categoria 2 telefono. Nella scheda Audio si può selezionare
+0 navigazione, 1 multimedia, 2 telefono o 3 altro. Con **Save** l'app scrive il
+manifest e resta aperta: controlla che la riga «manifest» mostri il valore scelto.
+Poi riavvia il Sensus e confronta il manifest con la categoria letta all'avvio. Se
+non coincidono, annota il risultato; non assumere che la nuova categoria sia
+attiva. Per ogni categoria provare prima visibilità, navigatore Volvo e HUD.
+Categoria e priorità audio sono parametri diversi: registra entrambi.
+
+Avvio con l'auto: dopo il riavvio annota se l'app ricompare nel riquadro e se va
+a schermo intero (non deve chiederlo).
 
 Per ogni priorità effettivamente letta da Sensus (2 e 3), ripeti la tabella con
 FM e DAB, con Guidance over radio attiva e disattiva:

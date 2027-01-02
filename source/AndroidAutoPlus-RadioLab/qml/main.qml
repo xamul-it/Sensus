@@ -350,7 +350,7 @@ Item {
                     Text { visible: plane.categoryManifest < 0; x: 24; height: 80; verticalAlignment: Text.AlignVCenter; text: "Categoria nel manifest non leggibile"; color: plane.wrong; font.pixelSize: 22 }
                     Text { x: 24; width: parent.width - 48; wrapMode: Text.WordWrap; font.pixelSize: 20
                            color: plane.categoryWrite < 0 ? plane.wrong : plane.soft
-                           text: plane.categoryWrite < 0 ? "Scrittura non verificata: controlla il manifest e riprova." : plane.categoryWrite > 0 ? "Salvato. Chiudi e riapri l'app; controlla la categoria letta da Sensus." : "Per applicare la modifica potrebbe servire riavviare l'app o Sensus." }
+                           text: plane.categoryWrite < 0 ? "Scrittura non verificata: controlla il manifest e riprova." : plane.categoryWrite > 0 ? "Salvato nel manifest. Riavvia il Sensus e controlla la categoria letta." : "Per applicare la modifica potrebbe servire riavviare l'app o Sensus." }
                 }
             }
             Text { width: parent.width; wrapMode: Text.WordWrap; color: plane.soft; font.pixelSize: 22
@@ -406,10 +406,10 @@ Item {
             Column {
                 id: words
                 x: 28; y: 28; width: parent.width - 56; spacing: 24
-                Text { width: parent.width; color: plane.ink; font.pixelSize: 34; text: plane.asking === 1 ? "Size in dpi" : plane.asking === 3 ? "This head unit lacks power" : plane.asking === 4 ? "Restart the program?" : "Reconnect the phone?" }
+                Text { width: parent.width; color: plane.ink; font.pixelSize: 34; text: plane.asking === 1 ? "Size in dpi" : plane.asking === 3 ? "This head unit lacks power" : plane.asking === 4 ? "Change the category?" : "Reconnect the phone?" }
                 Text { width: parent.width; wrapMode: Text.WordWrap; color: plane.soft; font.pixelSize: 25
                        text: plane.asking === 1 ? "Higher is larger. Normal is " + plane.dpiNormal + "."
-                           : plane.asking === 4 ? "To use the category " + ["Navi", "Media", "Tel", "Other"][plane.pendingCategory] + " the program has to restart. Confirming saves it and the program exits."
+                           : plane.asking === 4 ? "To use the category " + ["Navi", "Media", "Tel", "Other"][plane.pendingCategory] + " the manifest is changed. Sensus may read it only after the unit restarts."
                            : plane.asking === 3 ? "Don't expect good performance with maps on the driver display."
                            : "The change shows after that. Music stops for a few seconds." }
                 Row {
@@ -423,8 +423,8 @@ Item {
                 Row {
                     spacing: 16
                     Press { width: 294; label: plane.asking === 2 ? "Later" : "Cancel"; onHit: plane.asking = 0 }
-                    Press { width: 294; strong: true; label: plane.asking === 1 ? "Use this size" : plane.asking === 3 ? "Turn on anyway" : plane.asking === 4 ? "Confirm and exit" : "Reconnect"
-                            onHit: { if (plane.asking === 1) plane.pickDpi(); else if (plane.asking === 3) plane.mapsOn(); else if (plane.asking === 4) { plane.asking = 0; plane.command(17, plane.pendingCategory); Qt.quit(); } else plane.connectAnew(); } }
+                    Press { width: 294; strong: true; label: plane.asking === 1 ? "Use this size" : plane.asking === 3 ? "Turn on anyway" : plane.asking === 4 ? "Save" : "Reconnect"
+                            onHit: { if (plane.asking === 1) plane.pickDpi(); else if (plane.asking === 3) plane.mapsOn(); else if (plane.asking === 4) { plane.asking = 0; plane.command(17, plane.pendingCategory); } else plane.connectAnew(); } }
                 }
             }
         }

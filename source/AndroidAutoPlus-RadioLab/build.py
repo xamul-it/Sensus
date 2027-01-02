@@ -107,7 +107,7 @@ def package(old=False, start_with_car=False):
     """Build regular, IHU 3.0, or Start with car package."""
     exe, service = program()
     conf = dict(CONF, **manifest.read_conf(os.path.join(HERE, "app-3.0.conf"))) if old else dict(CONF)
-    conf["ServiceProcess1"] = SERVICE                  # always: it writes the Audio category once the app has closed
+    if start_with_car: conf["ServiceProcess1"] = SERVICE
     pkg = os.path.join(OUT, "pkg-start-with-car" if start_with_car else "pkg-3.0" if old else "pkg")
     shutil.rmtree(pkg, ignore_errors=True)
     shutil.copytree(os.path.join(HERE, "qml"), os.path.join(pkg, "qml"))
