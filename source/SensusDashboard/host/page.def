@@ -1,9 +1,10 @@
 # Explicit user request to read experimental vehicle signals.
 connectRequested() dashboard_connect
+# Learn: select a signal, record its two states, confirm the one that follows it, or reset it.
 learnSelect(int) learn_select
-learnCapture(int) learn_capture
-learnExport() learn_export
+learnRecordState(int) learn_record_state
+learnRecordLevel(int) learn_record_level
 learnCandidate(int) learn_candidate
 learnConfirm() learn_confirm
-learnAbort() learn_abort
-learnReject() learn_reject
+learnReset() learn_reset
+learnExport() learn_export

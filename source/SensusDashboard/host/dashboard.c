@@ -51,6 +51,7 @@ void dashboard_connect(void)
   tile_set("extensionAvailable", get_extension ? 1 : 0);
   ihu_log(L"[dashboard] CarSignal connected; extension API %d", get_extension ? 1 : 0);
 }
+/* Fresh reading for Learn. Returns 0 when the interface is not connected. */
 int dashboard_snapshot(unsigned char *car, unsigned char *ext, int *has_ext)
 {
   if (!active || !signal_object || !get_info) return 0;
@@ -64,12 +65,16 @@ void on_start(void) { learn_init(); }
 void on_beat(void)
 {
   learn_poll();
-  if (!active || ++beats % 50 || !tile_shown()) return;
-  unsigned char info[40] = {0}, ext[14] = {0};
+  if (!active) return;
+  unsigned char info[40] = {0}, ext[14] = {0}; int has_ext = 0;
   get_info(signal_object, info);
+  if (get_extension) { get_extension(signal_object, ext); has_ext = 1; }
+  learn_live(info, ext, has_ext); /* status of mapped signals, every beat */
+  beats++;
+  if (beats % 50 || !tile_shown()) return;
   show_bytes("carData", info, sizeof info);
   show_candidate("gearCandidate", read_le32(info + 12));
   show_candidate("speedCandidate", read_le32(info + 28));
-  if (get_extension) { get_extension(signal_object, ext); show_bytes("extensionData", ext, sizeof ext); }
+  if (has_ext) show_bytes("extensionData", ext, sizeof ext);
   tile_set("samples", (int)(beats / 50));
 }

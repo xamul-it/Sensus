@@ -1,15 +1,24 @@
 {
-  "tint": "#d7bfff", "ink": "#25124a", "accent": "#5a34a8",
+  "tint": "#d7bfff",
+  "ink": "#25124a",
+  "accent": "#5a34a8",
   "headline": "Sensus Dashboard for your Volvo's Sensus screen",
-  "lead": "Dashboard sperimentale dei dati Sensus.",
-  "hero": {"image": "icons/tile.png", "alt": "The icon of Sensus Dashboard"},
+  "lead": "Experimental dashboard for Sensus data.",
+  "hero": {
+    "image": "icons/tile.png",
+    "alt": "The icon of Sensus Dashboard"
+  },
   "does": [
-    "Shows experimental raw CarSignal and extension bytes after a user request."
+    "Shows the status of the doors, front windows, engine and ready-to-drive once you map them with Learn.",
+    "Shows raw CarSignal and extension bytes after you press Read signals."
   ],
   "know": [
-    "**No car has run it yet.** Simulator tests pass; the real Victoria read is unverified and values are not decoded."
+    "**No car has run it yet.** Native tests pass; the mapping is unverified on a car, and values are not decoded beyond what you map yourself."
   ],
   "shots": [],
-  "car": {"3.2": "No report yet", "3.0 and 3.1": "No report yet"},
+  "car": {
+    "3.2": "No report yet",
+    "3.0 and 3.1": "No report yet"
+  },
   "licence": "MIT"
 }

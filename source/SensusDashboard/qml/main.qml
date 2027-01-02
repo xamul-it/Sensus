@@ -10,28 +10,92 @@ Item {
     property string carData: "—"; property string extensionData: "—"
     property string gearCandidate: "—"; property string speedCandidate: "—"
     property bool learning: false
-    property int learnSensor: 0; property int learnPhase: 0; property int learnRecords: 0
+    // Learn state, sent by host/learn.c. Binary states: -1 not mapped, 0 first state, 1 second state.
+    property int learnSensor: 0; property int learnStep: 0; property int learnRecords: 0
     property int learnDamaged: 0; property int learnMessage: 0; property int learnExportStatus: 0
+    property int candidateCount: 0; property int candidateIndex: 0; property int candidateBit: -1
+    property int liveState: -1
+    property int state0: -1; property int state1: -1; property int state2: -1; property int state3: -1
+    property int state4: -1; property int state5: -1; property int state6: -1; property int state7: -1
     property int fuelLevel: -1
-    property int candidateCount: 0; property int candidateIndex: 0; property int candidateBit: -1; property int confirmedBit: -1; property int rejectedBit: -1
-    property string learnSummary: ""; property string learnExportPath: ""
-    property variant sensorNames: ["Porta guidatore", "Porta passeggero", "Porta posteriore sinistra", "Porta posteriore destra", "Finestrino guidatore", "Finestrino passeggero", "Motore termico", "Vettura pronta", "Carburante"]
-    function learnInstruction() {
-        if (learnSensor === 8) return "Segna il livello indicato dal quadro, se noto. Rilevazione " + (learnPhase + 1) + " di 3: anche in giorni diversi, per esempio prima e dopo il rifornimento.";
-        if (learnSensor === 6) return learnPhase === 1 ? "Con vettura ferma: motore termico acceso. Attendi che lo stato si stabilizzi." : "Con vettura ferma: motore termico spento. Attendi che lo stato si stabilizzi.";
-        if (learnSensor === 7) return learnPhase === 1 ? "Con vettura ferma: metti la vettura nello stato pronta alla marcia." : "Con vettura ferma: vettura non pronta alla marcia.";
-        var thing = learnSensor < 4 ? "la porta indicata" : "il finestrino indicato";
-        return (learnPhase === 1 ? "Apri " : "Chiudi ") + thing + " e attendi che sia fermo.";
-    }
+    property string learnExportPath: ""
+    property variant sensorNames: ["Driver door", "Passenger door", "Rear left door", "Rear right door", "Driver window", "Passenger window", "Engine", "Ready to drive", "Fuel level"]
+    property variant closedWords: ["CLOSED", "CLOSED", "CLOSED", "CLOSED", "CLOSED", "CLOSED", "OFF", "NOT READY"]
+    property variant openWords: ["OPEN", "OPEN", "OPEN", "OPEN", "OPEN", "OPEN", "RUNNING", "READY"]
+    property variant firstActions: ["close the driver door", "close the passenger door", "close the rear left door", "close the rear right door", "close the driver window", "close the passenger window", "switch the engine off", "put the car in the not-ready state"]
+    property variant secondActions: ["open the driver door", "open the passenger door", "open the rear left door", "open the rear right door", "open the driver window", "open the passenger window", "start the engine", "put the car in the ready-to-drive state"]
+
     signal wantsFullScreen()
     signal connectRequested()
     signal learnSelect(int sensor)
-    signal learnCapture(int level)
-    signal learnExport()
+    signal learnRecordState(int state)
+    signal learnRecordLevel(int level)
     signal learnCandidate(int index)
     signal learnConfirm()
-    signal learnAbort()
-    signal learnReject()
+    signal learnReset()
+    signal learnExport()
+
+    function stateOf(i) {
+        if (status !== 1) return -2;
+        return [state0, state1, state2, state3, state4, state5, state6, state7][i];
+    }
+    function stateText(i) {
+        var v = stateOf(i);
+        if (v === -2) return "No data";
+        if (v < 0) return "To map";
+        return v === 1 ? openWords[i] : closedWords[i];
+    }
+    function stateColor(i) {
+        var v = stateOf(i);
+        return v === 1 ? "#f1c979" : v === 0 ? "#92d8c1" : "#7d909a";
+    }
+    function closedWord(i) { return i < 8 ? closedWords[i] : ""; }
+    function openWord(i) { return i < 8 ? openWords[i] : ""; }
+    function liveText() {
+        if (learnSensor > 7) return "—";
+        if (status !== 1) return "Connect first";
+        if (liveState < 0) return "To map";
+        return liveState === 1 ? openWords[learnSensor] : closedWords[learnSensor];
+    }
+    function liveColor() { return liveState === 1 ? "#f1c979" : liveState === 0 ? "#92d8c1" : "#7d909a"; }
+    function canRecord() { return status === 1 && !learnDamaged && learnExportStatus !== 1; }
+    function selectSensor(i) {
+        fuelLevel = -1;
+        learnSelect(i);
+    }
+    function learnInstruction() {
+        var s = learnSensor;
+        if (s > 7) return "Fuel is recorded as data only, with no mapping. Set the level shown on the dashboard with + and −, or leave it unknown, then record it.";
+        if (learnStep === 0) return "Step 1 of 2: " + firstActions[s] + ". Keep it still, then record.";
+        if (learnStep === 1) return "Step 2 of 2: " + secondActions[s] + ". Keep it still, then record.";
+        if (learnStep === 2) return "Test it: " + secondActions[s] + ". The status must read " + openWords[s] + ". Then " + firstActions[s] + ": it must read " + closedWords[s] + ". If both match, confirm.";
+        if (learnStep === 3) return "No bit changed between the two recordings. Record both states again, or reset this signal.";
+        return "Mapped. The status on the main screen follows this signal.";
+    }
+    function messageText() {
+        if (learnDamaged) return "Archive unavailable or incomplete: nothing is added. Keep the file for diagnosis.";
+        switch (learnMessage) {
+        case 1: return "First state recorded.";
+        case 2: return "Second state recorded. Test the candidate below.";
+        case 3: return "Confirmed. The status now follows this signal.";
+        case 4: return "Mapping reset. Record the two states again.";
+        case 5: return "Level recorded.";
+        case -1: return "Press Read signals first.";
+        case -2: return "Archive unavailable or incomplete: nothing is added.";
+        case -3: return "Invalid level.";
+        case -4: return "Already mapped: reset this signal to record it again.";
+        case -5: return "No candidate selected.";
+        }
+        return "";
+    }
+    function exportText() {
+        if (learnExportStatus === 1) return "Exporting…";
+        if (learnExportStatus === 2) return "Saved to USB: " + learnExportPath;
+        if (learnExportStatus === -1) return "No USB drive found.";
+        if (learnExportStatus === -2) return "Export failed; local data kept.";
+        return "The file contains raw signal bytes. Review it before publishing.";
+    }
+
     Rectangle {
         x: root.placeX; y: root.placeY - root.banner; width: root.placeWidth; height: root.banner
         visible: root.banner > 0; color: "#101a23"
@@ -46,27 +110,55 @@ Item {
             anchors.fill: parent; contentWidth: width; contentHeight: panel.height + 40; clip: true
             Column {
                 id: panel; x: 20; y: 12; width: parent.width - 40; spacing: 15
-                Text { text: "Dati Sensus"; color: "#f1f7fa"; font.pixelSize: 40 }
+                Text { text: "Sensus Dashboard"; color: "#f1f7fa"; font.pixelSize: 40 }
                 Text { width: parent.width; wrapMode: Text.WordWrap; font.pixelSize: 22; color: "#b3c5ce"
-                    text: "Lettura sperimentale • nessun dato simulato\nI byte non sono ancora associati a grandezze certe." }
+                    text: "Experimental reading • no simulated data\nThe signals are not decoded until you map them." }
                 Rectangle {
                     width: parent.width; height: 86; radius: 12; color: "#1c303c"
                     Text {
                         anchors { left: parent.left; leftMargin: 16; verticalCenter: parent.verticalCenter }
                         color: "#e5f1f5"; font.pixelSize: 22
-                        text: root.status === 0 ? "Non collegato" : root.status === 1 ? "Interfaccia disponibile • letture " + root.samples : root.status === 2 ? "Unità non riconosciuta come 3.2" : "Interfaccia non disponibile" }
+                        text: root.status === 0 ? "Not connected" : root.status === 1 ? "Interface available • readings " + root.samples : root.status === 2 ? "Unit not recognised as 3.2" : "Interface not available" }
                 }
-                Button { objectName: "connect"; width: parent.width; height: 70; label: "Leggi segnali"; base: "#176451"; live: root.status !== 1; onTapped: root.connectRequested() }
-                Button { objectName: "openLearn"; width: parent.width; height: 70; label: "Modalità Learn"; onTapped: root.learning = true }
+                Button { objectName: "connect"; width: parent.width; height: 70; label: "Read signals"; base: "#176451"; live: root.status !== 1; onTapped: root.connectRequested() }
+                Row {
+                    width: parent.width; spacing: 12
+                    Rectangle {
+                        width: parent.width - 212; height: 420; radius: 12; color: "#192a35"
+                        Column {
+                            anchors { fill: parent; margins: 16 }
+                            spacing: 2
+                            Text { text: "Vehicle status"; color: "#92d8c1"; font.pixelSize: 23 }
+                            Repeater {
+                                model: 8
+                                Item {
+                                    width: parent.width; height: 40
+                                    Text { anchors { left: parent.left; verticalCenter: parent.verticalCenter }
+                                        text: root.sensorNames[index]; color: "#e5f1f5"; font.pixelSize: 21 }
+                                    Text { objectName: "state" + index; anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                                        text: root.stateText(index); color: root.stateColor(index); font.pixelSize: 21 }
+                                }
+                            }
+                            Text { width: parent.width; wrapMode: Text.WordWrap; color: "#b3c5ce"; font.pixelSize: 17
+                                text: "To map: not mapped yet. Open Learn to map it." }
+                        }
+                    }
+                    Column {
+                        width: 200; spacing: 8
+                        Button { objectName: "openLearn"; width: parent.width; height: 120; label: "Learn"; base: "#176451"; onTapped: root.learning = true }
+                        Text { width: parent.width; wrapMode: Text.WordWrap; color: "#b3c5ce"; font.pixelSize: 18
+                            text: "Map a signal: record two states, then check it by hand." }
+                    }
+                }
                 Rectangle {
                     width: parent.width; height: 165; radius: 12; color: "#192a35"
                     Column {
                         anchors { fill: parent; margins: 16 }
                         spacing: 8
-                        Text { text: "Campi candidati • da verificare"; color: "#f1c979"; font.pixelSize: 23 }
-                        Text { objectName: "speedCandidateText"; text: "Velocità ipotizzata: " + root.speedCandidate + " km/h"; color: "#f1f7fa"; font.pixelSize: 22 }
-                        Text { objectName: "gearCandidateText"; text: "Marcia ipotizzata, codice: " + root.gearCandidate; color: "#f1f7fa"; font.pixelSize: 22 }
-                        Text { text: "Valori e unità non confermati sulla vettura"; color: "#b3c5ce"; font.pixelSize: 18 }
+                        Text { text: "Candidate fields • to verify"; color: "#f1c979"; font.pixelSize: 23 }
+                        Text { objectName: "speedCandidateText"; text: "Speed (hypothesis): " + root.speedCandidate + " km/h"; color: "#f1f7fa"; font.pixelSize: 22 }
+                        Text { objectName: "gearCandidateText"; text: "Gear (hypothesis), code: " + root.gearCandidate; color: "#f1f7fa"; font.pixelSize: 22 }
+                        Text { text: "Values and units are not confirmed on the car"; color: "#b3c5ce"; font.pixelSize: 18 }
                     }
                 }
                 Rectangle {
@@ -74,7 +166,7 @@ Item {
                     Column {
                         anchors { fill: parent; margins: 16 }
                         spacing: 8
-                        Text { text: "CarSignal • 40 byte"; color: "#92d8c1"; font.pixelSize: 23 }
+                        Text { text: "CarSignal raw • 40 bytes"; color: "#92d8c1"; font.pixelSize: 23 }
                         Text { objectName: "carData"; text: root.carData; color: "#f1f7fa"; font.family: "monospace"; font.pixelSize: 21; textFormat: Text.PlainText }
                     }
                 }
@@ -83,61 +175,71 @@ Item {
                     Column {
                         anchors { fill: parent; margins: 16 }
                         spacing: 8
-                        Text { text: "Estensione • 14 byte"; color: "#92d8c1"; font.pixelSize: 23 }
-                        Text { text: root.status === 1 && !root.extensionAvailable ? "Non disponibile" : root.extensionData; color: "#f1f7fa"; font.family: "monospace"; font.pixelSize: 21; textFormat: Text.PlainText }
+                        Text { text: "Extension raw • 14 bytes"; color: "#92d8c1"; font.pixelSize: 23 }
+                        Text { text: root.status === 1 && !root.extensionAvailable ? "Not available" : root.extensionData; color: "#f1f7fa"; font.family: "monospace"; font.pixelSize: 21; textFormat: Text.PlainText }
                     }
                 }
                 Text { width: parent.width; wrapMode: Text.WordWrap; color: "#b3c5ce"; font.pixelSize: 20
-                    text: "Posizione, batteria, autonomia e porte non sono ancora decodificate. Un campo letto non prova che il valore sia valido." }
-                Button { width: parent.width; height: 65; visible: !root.full; label: "Schermo intero"; onTapped: root.wantsFullScreen() }
+                    text: "Position, battery, range and other signals are not decoded yet. A value being read does not prove it is valid." }
+                Button { width: parent.width; height: 65; visible: !root.full; label: "Full screen"; onTapped: root.wantsFullScreen() }
             }
         }
         Flickable {
             objectName: "learnScroll"; visible: root.learning; anchors.fill: parent; contentWidth: width; contentHeight: learnPanel.height + 35; clip: true
             Column {
                 id: learnPanel; x: 20; y: 12; width: parent.width - 40; spacing: 12
-                Text { text: "Learn • una funzione alla volta"; color: "#f1f7fa"; font.pixelSize: 30 }
+                Text { text: "Learn a signal"; color: "#f1f7fa"; font.pixelSize: 30 }
                 Row {
                     width: parent.width; spacing: 8
-                    Button { objectName: "previousSensor"; width: 75; height: 65; label: "‹"; onTapped: root.learnSelect((root.learnSensor + 8) % 9) }
+                    Button { objectName: "previousSensor"; width: 75; height: 65; label: "‹"; onTapped: root.selectSensor((root.learnSensor + 8) % 9) }
                     Rectangle { width: parent.width - 166; height: 65; radius: 10; color: "#1c303c"
                         Text { anchors.centerIn: parent; text: root.sensorNames[root.learnSensor]; color: "#f1f7fa"; font.pixelSize: 22 } }
-                    Button { objectName: "nextSensor"; width: 75; height: 65; label: "›"; onTapped: root.learnSelect((root.learnSensor + 1) % 9) }
+                    Button { objectName: "nextSensor"; width: 75; height: 65; label: "›"; onTapped: root.selectSensor((root.learnSensor + 1) % 9) }
                 }
-                Text { width: parent.width; wrapMode: Text.WordWrap; color: "#b3c5ce"; font.pixelSize: 22
-                    text: "Passo " + (root.learnPhase + 1) + " di 3 • " + root.learnRecords + " rilevazioni locali" }
+                Rectangle { visible: root.learnSensor < 8; width: parent.width; height: 100; radius: 12; color: "#192a35"
+                    Column {
+                        anchors { fill: parent; margins: 14 }
+                        spacing: 4
+                        Text { text: "Status now"; color: "#92d8c1"; font.pixelSize: 20 }
+                        Text { objectName: "liveText"; text: root.liveText(); color: root.liveColor(); font.pixelSize: 34 }
+                    }
+                }
                 Text { objectName: "learnInstruction"; width: parent.width; wrapMode: Text.WordWrap; color: "#f1f7fa"; font.pixelSize: 24; text: root.learnInstruction() }
+                Button { objectName: "recordFirst"; visible: root.learnSensor < 8 && (root.learnStep === 0 || root.learnStep === 3); width: parent.width; height: 70
+                    label: "Record " + root.closedWord(root.learnSensor); base: "#176451"; live: root.canRecord(); onTapped: root.learnRecordState(0) }
+                Button { objectName: "recordSecond"; visible: root.learnSensor < 8 && (root.learnStep === 1 || root.learnStep === 3); width: parent.width; height: 70
+                    label: "Record " + root.openWord(root.learnSensor); base: "#176451"; live: root.canRecord(); onTapped: root.learnRecordState(1) }
+                Rectangle { visible: root.learnSensor < 8 && root.learnStep === 2; width: parent.width; height: 120; radius: 12; color: "#1c303c"
+                    Text { anchors { fill: parent; margins: 14 }; wrapMode: Text.WordWrap; color: "#f1f7fa"; font.pixelSize: 21
+                        text: "Candidate " + (root.candidateIndex + 1) + " of " + root.candidateCount + ". Compare the status above with the car: if it matches, confirm. Otherwise go to the next candidate." } }
+                Row {
+                    visible: root.learnSensor < 8 && root.learnStep === 2 && root.candidateCount > 1; width: parent.width; spacing: 8
+                    Button { objectName: "candidatePrev"; width: 90; height: 60; label: "‹"; onTapped: root.learnCandidate((root.candidateIndex + root.candidateCount - 1) % root.candidateCount) }
+                    Text { width: parent.width - 196; height: 60; verticalAlignment: Text.AlignVCenter; horizontalAlignment: Text.AlignHCenter; color: "#b3c5ce"; font.pixelSize: 18
+                        text: "Bit " + Math.floor(root.candidateBit / 8) + ":" + (root.candidateBit % 8) }
+                    Button { objectName: "candidateNext"; width: 90; height: 60; label: "›"; onTapped: root.learnCandidate((root.candidateIndex + 1) % root.candidateCount) }
+                }
+                Button { objectName: "confirmCandidate"; visible: root.learnSensor < 8 && root.learnStep === 2; width: parent.width; height: 70
+                    label: "Confirm: the status follows the car"; base: "#176451"; live: root.canRecord(); onTapped: root.learnConfirm() }
+                Text { visible: root.learnSensor < 8 && root.learnStep === 4; width: parent.width; wrapMode: Text.WordWrap; color: "#f1c979"; font.pixelSize: 22
+                    text: "Mapped to byte " + Math.floor(root.candidateBit / 8) + ", bit " + (root.candidateBit % 8) + ". Verified by you on the car." }
+                Button { objectName: "resetSignal"; visible: root.learnSensor < 8 && root.learnStep >= 2 && root.learnStep <= 4; width: parent.width; height: 60
+                    label: "Reset this signal"; live: !root.learnDamaged && root.learnExportStatus !== 1; onTapped: root.learnReset() }
                 Row {
                     visible: root.learnSensor === 8; width: parent.width; spacing: 8
                     Button { objectName: "fuelMinus"; width: 70; height: 60; label: "−"; onTapped: root.fuelLevel = Math.max(0, root.fuelLevel - 5) }
-                    Text { width: parent.width - 250; height: 60; verticalAlignment: Text.AlignVCenter; horizontalAlignment: Text.AlignHCenter; color: "#f1f7fa"; font.pixelSize: 22; text: root.fuelLevel < 0 ? "Livello ignoto" : root.fuelLevel + "% indicato" }
+                    Text { width: parent.width - 250; height: 60; verticalAlignment: Text.AlignVCenter; horizontalAlignment: Text.AlignHCenter; color: "#f1f7fa"; font.pixelSize: 22
+                        text: root.fuelLevel < 0 ? "Level unknown" : root.fuelLevel + "% shown" }
                     Button { objectName: "fuelPlus"; width: 70; height: 60; label: "+"; onTapped: root.fuelLevel = root.fuelLevel < 0 ? 0 : Math.min(100, root.fuelLevel + 5) }
-                    Button { width: 80; height: 60; pixels: 19; label: "Ignoto"; onTapped: root.fuelLevel = -1 }
+                    Button { objectName: "fuelUnknown"; width: 80; height: 60; pixels: 19; label: "Unknown"; onTapped: root.fuelLevel = -1 }
                 }
-                Button { objectName: "capture"; width: parent.width; height: 70; label: "Registra questo stato"; base: "#176451"; live: root.status === 1 && !root.learnDamaged && root.learnExportStatus !== 1; onTapped: root.learnCapture(root.fuelLevel) }
-                Button { objectName: "abortLearn"; visible: root.learnPhase > 0; width: parent.width; height: 60; label: "Interrompi questa sequenza"; live: !root.learnDamaged && root.learnExportStatus !== 1; onTapped: root.learnAbort() }
-                Text { objectName: "learnFeedback"; width: parent.width; wrapMode: Text.WordWrap; color: root.learnMessage < 0 ? "#ffb4a9" : "#b3c5ce"; font.pixelSize: 21
-                    text: root.learnMessage === -1 ? "Attiva prima Leggi segnali." : root.learnMessage === -2 || root.learnDamaged ? "Archivio non disponibile o incompleto: non aggiungo dati." : root.learnMessage === -3 ? "Livello non valido." : root.learnMessage === 1 ? "Rilevazione salvata localmente." : root.learnMessage === 2 ? "Sequenza salvata. I candidati richiedono altre prove." : root.learnMessage === 3 ? "Scelta salvata come tua ipotesi, da verificare." : root.learnMessage === 4 ? "Sequenza interrotta; lo storico resta." : root.learnMessage === 5 ? "Candidato scartato: scelta salvata nello storico." : "Registra solo a vettura ferma; nessuna associazione è automatica." }
-                Text { objectName: "learnSummary"; width: parent.width; wrapMode: Text.WordWrap; color: "#f1c979"; font.pixelSize: 21; text: root.learnSummary }
-                Text { visible: root.candidateCount > 0; width: parent.width; wrapMode: Text.WordWrap; color: "#b3c5ce"; font.pixelSize: 18
-                    text: "Byte 0–39: CarSignal; 40–53: estensione. I bit sono indizi, non sensori confermati." }
-                Row {
-                    visible: root.candidateCount > 0 && root.learnPhase === 0; width: parent.width; spacing: 8
-                    Button { objectName: "candidatePrev"; width: 65; height: 60; label: "‹"; onTapped: root.learnCandidate((root.candidateIndex + root.candidateCount - 1) % root.candidateCount) }
-                    Text { width: parent.width - 146; height: 60; verticalAlignment: Text.AlignVCenter; horizontalAlignment: Text.AlignHCenter; color: "#f1f7fa"; font.pixelSize: 20
-                        text: "Candidato " + (root.candidateIndex + 1) + "/" + root.candidateCount + " • byte " + Math.floor(root.candidateBit / 8) + ", bit " + (root.candidateBit % 8) }
-                    Button { objectName: "candidateNext"; width: 65; height: 60; label: "›"; onTapped: root.learnCandidate((root.candidateIndex + 1) % root.candidateCount) }
-                }
-                Button { objectName: "confirmCandidate"; visible: root.candidateCount > 0 && root.learnPhase === 0; width: parent.width; height: 65; label: "Salva candidato scelto"; live: !root.learnDamaged && root.learnExportStatus !== 1; onTapped: root.learnConfirm() }
-                Button { objectName: "rejectCandidate"; visible: root.candidateCount > 0 && root.learnPhase === 0; width: parent.width; height: 65; label: "Scarta candidato scelto"; live: !root.learnDamaged && root.learnExportStatus !== 1; onTapped: root.learnReject() }
-                Text { visible: root.confirmedBit >= 0; width: parent.width; wrapMode: Text.WordWrap; color: "#f1c979"; font.pixelSize: 20
-                    text: "Tua ipotesi salvata: byte " + Math.floor(root.confirmedBit / 8) + ", bit " + (root.confirmedBit % 8) + ". Da verificare." }
-                Text { visible: root.rejectedBit >= 0; width: parent.width; wrapMode: Text.WordWrap; color: "#b3c5ce"; font.pixelSize: 20
-                    text: "Ultimo candidato scartato: byte " + Math.floor(root.rejectedBit / 8) + ", bit " + (root.rejectedBit % 8) + "." }
-                Button { objectName: "exportLearn"; width: parent.width; height: 70; label: "Esporta su USB"; live: root.learnRecords > 0 && !root.learnDamaged && root.learnExportStatus !== 1; onTapped: root.learnExport() }
+                Button { objectName: "recordLevel"; visible: root.learnSensor === 8; width: parent.width; height: 70; label: "Record level"; base: "#176451"; live: root.canRecord(); onTapped: root.learnRecordLevel(root.fuelLevel) }
+                Text { objectName: "learnFeedback"; width: parent.width; wrapMode: Text.WordWrap; color: root.learnMessage < 0 || root.learnDamaged ? "#ffb4a9" : "#b3c5ce"; font.pixelSize: 21
+                    text: root.messageText() }
+                Button { objectName: "exportLearn"; width: parent.width; height: 70; label: "Export to USB"; live: root.learnRecords > 0 && !root.learnDamaged && root.learnExportStatus !== 1; onTapped: root.learnExport() }
                 Text { objectName: "exportStatus"; width: parent.width; wrapMode: Text.WrapAnywhere; color: root.learnExportStatus < 0 ? "#ffb4a9" : "#b3c5ce"; font.pixelSize: 20
-                    text: root.learnExportStatus === 1 ? "Esportazione in corso…" : root.learnExportStatus === 2 ? "Salvato su USB: " + root.learnExportPath : root.learnExportStatus === -1 ? "Nessuna USB rilevata." : root.learnExportStatus === -2 ? "Esportazione non riuscita; dati locali conservati." : "Il file contiene segnali grezzi. Controllalo prima di pubblicarlo." }
-                Button { objectName: "backDashboard"; width: parent.width; height: 65; label: "Torna alla dashboard"; onTapped: root.learning = false }
+                    text: root.exportText() }
+                Button { objectName: "backDashboard"; width: parent.width; height: 65; label: "Back to dashboard"; onTapped: root.learning = false }
             }
         }
     }
