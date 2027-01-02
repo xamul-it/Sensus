@@ -7,6 +7,9 @@
  * meta-object written out by hand below (what moc would generate for a class with seven slots). */
 #include "view.h"
 #include "graph30.h"
+extern "C" {
+#include "repack.h"
+}
 extern "C" int clusterout_held(void);
 extern "C" void clusterout_dare(void);                  /* clusterout.c */
 
@@ -238,8 +241,8 @@ static void request_restart(void)
     case 16: if (v < 0 || v > 1) return; g_set.radio_guidance = v; break;
     case 17:
       if (v < 0 || v > 3) return;
-      set("categoryWrite", lab_manifest_set_category(v) ? 1 : -1);
-      showSettings();
+      repack_start(v);                                   /* an update of itself with that category: repack.c */
+      set("categoryUpdate", repack_state());
       return;
     case 18: if (v < 0 || v > 1) return; g_set.music_share = v; break;
     case 19: request_restart(); return;
@@ -393,7 +396,7 @@ private:
   void onBeat()
   {
     if (allowed && shown == 1 && seen != video_pictures) { seen = video_pictures; view->quickWindow()->update(); }
-    if (beats % 10 == 0) news();
+    if (beats % 10 == 0) { news(); set("categoryUpdate", repack_state()); }
     if (beats % 25 == 0) { set("audioManifest", sound_priority_manifest); set("audioReported", sound_priority_reported); }
     if (beats % 5 == 0) permit_beat();
     if (beats % 50 == 0) slept();

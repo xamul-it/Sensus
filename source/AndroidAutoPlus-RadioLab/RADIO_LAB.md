@@ -20,17 +20,17 @@ RADIO_LAB_CATEGORY=2 RADIO_LAB_AUDIO_PRIORITY=3 python build.py package
 `RADIO_LAB_CATEGORY` independently chooses application category: 0 navigation,
 1 media, 2 telephone, 3 other. The Audio page can change the installed app's
 category, and shows the manifest and Sensus startup values. Choosing a category
-asks for confirmation; on **Save** the app itself writes one byte of its
-UTF-16LE `ManifestFile.ini`, after validating it, and stays open. A failed write
-is shown on the page. Installing another version replaces the manifest, and with
-it the chosen category.
+asks for confirmation; on **Save** the app packs its own folder into a zip, with
+that category in the copy of `ManifestFile.ini` and `ApplicationVersion` one
+higher, and asks QtArbiter to install it as an update (`src/repack.c`). The
+installed files are not written to. QtArbiter closes the app; if it does not
+take the package within 20 s, the page says so and nothing has changed. The log
+lines start with `[repack]`. Releases are numbered in steps of ten, so that the
+numbers made this way stay below the next one: up to nine changes per release.
 
-Up to `.4-tel` the choice was written by the service once the app had closed,
-and it was not saved: `Qt.quit()` does nothing here, as `main.cpp` does not
-connect the engine's `quit` signal, and an app in a tile keeps running.
-
-**Not yet verified on a car:** that the write succeeds, and when Sensus reads
-`ApplicationCategory` again (expected: at its next start).
+`python tests/repack_test.py` checks the zip on a PC. **Not yet verified on a
+car:** that QtArbiter takes a package an app made itself, that it does so for an
+app in a tile, and that the app then appears in the chosen category.
 
 **Exit.** From `.6` the Settings and Audio pages have an **Esci** button that
 ends the program (`QCoreApplication::quit`). Not yet tried in a car, nor is it

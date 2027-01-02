@@ -32,10 +32,10 @@ non è ancora modificabile dall'interfaccia.
 ## 3. Navigazione e radio
 
 La build predefinita (`-altro`) parte con categoria 3 altro; la `.6-tel` con 2 telefono. Nella scheda Audio si può selezionare
-0 navigazione, 1 multimedia, 2 telefono o 3 altro. Con **Save** l'app scrive il
-manifest e resta aperta: controlla che la riga «manifest» mostri il valore scelto.
-Poi riavvia il Sensus e confronta il manifest con la categoria letta all'avvio. Se
-non coincidono, annota il risultato; non assumere che la nuova categoria sia
+0 navigazione, 1 multimedia, 2 telefono o 3 altro. Con **Save** l'app si
+impacchetta e chiede al Sensus di installarla come aggiornamento: deve chiudersi da
+sola. Riaprila e controlla manifest e categoria letta. Se resta aperta o i valori
+non coincidono, annota il messaggio, copia i log e non assumere che la nuova categoria sia
 attiva. Per ogni categoria provare prima visibilità, navigatore Volvo e HUD.
 Categoria e priorità audio sono parametri diversi: registra entrambi.
 

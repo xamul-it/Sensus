@@ -70,7 +70,7 @@ Item {
     property int audioReported: -1
     property int categoryManifest: -1
     property int categoryReported: -1
-    property int categoryWrite: 0
+    property int categoryUpdate: 0               // repack.h
     property int musicShare: 0
     property string stickStatus: ""
     property int pendingCategory: -1
@@ -354,8 +354,8 @@ Item {
                     Choice { objectName: "categoryChoice"; visible: plane.categoryManifest >= 0; width: parent.width; height: 80; name: "Categoria"; values: [0, 1, 2, 3]; texts: ["Navi", "Media", "Tel", "Altro"]; now: plane.categoryManifest; onPicked: plane.askCategory(value) }
                     Text { visible: plane.categoryManifest < 0; x: 24; height: 80; verticalAlignment: Text.AlignVCenter; text: "Categoria nel manifest non leggibile"; color: plane.wrong; font.pixelSize: 22 }
                     Text { x: 24; width: parent.width - 48; wrapMode: Text.WordWrap; font.pixelSize: 20
-                           color: plane.categoryWrite < 0 ? plane.wrong : plane.soft
-                           text: plane.categoryWrite < 0 ? "Scrittura non verificata: controlla il manifest e riprova." : plane.categoryWrite > 0 ? "Salvato nel manifest. Riavvia il Sensus e controlla la categoria letta." : "Per applicare la modifica potrebbe servire riavviare l'app o Sensus." }
+                           color: plane.categoryUpdate > 2 ? plane.wrong : plane.soft
+                           text: ["Save installa l'app come aggiornamento con la nuova categoria: si chiude da sola.", "Preparo il pacchetto...", "Passato al Sensus: l'app si chiude. Poi riaprila.", "Pacchetto non creato: copia i log.", "Aggiornamento non accettato: nulla è cambiato. Copia i log."][plane.categoryUpdate] }
                 }
             }
             Text { width: parent.width; wrapMode: Text.WordWrap; color: plane.soft; font.pixelSize: 22
@@ -414,7 +414,7 @@ Item {
                 Text { width: parent.width; color: plane.ink; font.pixelSize: 34; text: plane.asking === 1 ? "Size in dpi" : plane.asking === 3 ? "This head unit lacks power" : plane.asking === 4 ? "Change the category?" : "Reconnect the phone?" }
                 Text { width: parent.width; wrapMode: Text.WordWrap; color: plane.soft; font.pixelSize: 25
                        text: plane.asking === 1 ? "Higher is larger. Normal is " + plane.dpiNormal + "."
-                           : plane.asking === 4 ? "To use the category " + ["Navi", "Media", "Tel", "Other"][plane.pendingCategory] + " the manifest is changed. Sensus may read it only after the unit restarts."
+                           : plane.asking === 4 ? "To use the category " + ["Navi", "Media", "Tel", "Other"][plane.pendingCategory] + " the app installs itself again as an update, and closes."
                            : plane.asking === 3 ? "Don't expect good performance with maps on the driver display."
                            : "The change shows after that. Music stops for a few seconds." }
                 Row {

@@ -971,31 +971,6 @@ def start(state=3):
     check("the page is the app's own", props["source"].endswith("\\app\\qml\\main.qml"))
 
 
-def story_41():
-    """The selected category changes one manifest byte and a bad manifest is refused."""
-    manifest = os.path.join(UNIT, "HDD3", "Qt", "0x000000da", "app", "ManifestFile.ini")
-    start(); advance(1600)
-    original = open(manifest, "rb").read()
-    check("default category is navigation", "ApplicationCategory     = 0" in original.decode("utf-16"))
-    for value in (1, 2, 3, 0):
-        before = open(manifest, "rb").read()
-        emit("command(int,int)", 17, value); advance(100)
-        after = open(manifest, "rb").read()
-        check("category %d written and reported" % value, props.get("categoryWrite") == 1 and props.get("categoryManifest") == value and len(after) == len(before) and sum(x != y for x, y in zip(after, before)) == 1, (props.get("categoryWrite"), props.get("categoryManifest")))
-    bad = original + "ApplicationCategory = 2\n".encode("utf-16le")
-    open(manifest, "wb").write(bad)
-    emit("command(int,int)", 17, 1); advance(100)
-    check("ambiguous manifest left unchanged", props.get("categoryWrite") == -1 and open(manifest, "rb").read() == bad)
-    open(manifest, "wb").write(original)
-    Plane.fails = "manifest-write"
-    emit("command(int,int)", 17, 2); advance(100)
-    check("failed write reported and file unchanged", props.get("categoryWrite") == -1 and open(manifest, "rb").read() == original)
-    Plane.fails = ""
-    os.remove(manifest)
-    emit("command(int,int)", 17, 2); advance(100)
-    check("missing manifest is not created", props.get("categoryWrite") == -1 and not os.path.exists(manifest))
-
-
 def story_1():
     """a new unit, a phone is plugged in, everything is used"""
     os.makedirs(os.path.join(UNIT, "UH1"))

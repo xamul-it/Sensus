@@ -4,7 +4,6 @@
  * at once when the car takes it back. For a spoken direction while the radio plays, the unit has a second, "infotainment", output;
  * whether it gives that to an app like this one is not known, so it is tried, and written down. All of it happens on one thread. */
 #include "unit.h"
-#include "labmanifest.h"
 
 typedef struct { WORD tag, channels; DWORD rate, bytes_per_second; WORD block, bits, extra; } wave_format;
 typedef struct wave_header { char *data; DWORD length, recorded, user, flags, loops; struct wave_header *next; DWORD reserved; } wave_header;
@@ -43,33 +42,6 @@ int lab_manifest_value(const char *key)
   }
   ihu_free(p);
   return found;
-}
-
-/* Change only the ASCII digit in the UTF-16LE category field. Never truncate or
- * rewrite the manifest. A successful write says nothing about QtArbiter's cache. */
-int lab_manifest_set_category(int value)
-{
-  wchar_t path[320]; DWORD n = 0, got = 0, put = 0;
-  unsigned char current[2], digit;
-  if (value < 0 || value > 3) return 0;
-  wsprintfW(path, L"%sManifestFile.ini", g_app);
-  unsigned char *p = (unsigned char *)ihu_read_file(path, &n);
-  int found = lab_category_offset(p, n);
-  if (found < 0) { if (p) ihu_free(p); return 0; }
-  DWORD pos = (DWORD)found;
-  digit = (unsigned char)('0' + value);
-  HANDLE h = CreateFileW(path, GENERIC_READ | GENERIC_WRITE, 0, 0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
-  if (h == INVALID_HANDLE_VALUE) { ihu_free(p); return 0; }
-  int ok = GetFileSize(h, 0) == n && SetFilePointer(h, (LONG)pos, 0, FILE_BEGIN) == pos &&
-           ReadFile(h, current, 2, &got, 0) && got == 2 && current[0] == p[pos] && current[1] == 0;
-  if (ok && current[0] != digit) {
-    ok = SetFilePointer(h, (LONG)pos, 0, FILE_BEGIN) == pos && WriteFile(h, &digit, 1, &put, 0) && put == 1 && FlushFileBuffers(h);
-    if (ok) { got = 0; ok = SetFilePointer(h, (LONG)pos, 0, FILE_BEGIN) == pos && ReadFile(h, current, 2, &got, 0) && got == 2 && current[0] == digit && current[1] == 0; }
-  }
-  CloseHandle(h);
-  ihu_free(p);
-  LOG("[lab] manifest category requested=%d %s; Sensus must be checked after restart", value, ok ? "written" : "write failed");
-  return ok;
 }
 
 /* ---- what has come from the phone ---- */

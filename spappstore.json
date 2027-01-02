@@ -6,17 +6,31 @@
     {
       "id": "0x000000E9",
       "name": "Android Auto+ Radio Lab",
-      "version": "3.1.0-radio-lab.6-altro",
-      "versionCode": 47,
-      "summary": "Categoria Altro. Pulsante Esci nelle pagine Settings e Audio. La categoria scelta nella scheda Audio è scritta subito dall'app. Nessun servizio all'avvio dell'auto e nessuna richiesta di schermo intero all'avvio. Non ancora provata in auto.",
+      "version": "3.1.0-radio-lab.7-altro",
+      "versionCode": 50,
+      "summary": "Categoria Altro. La categoria scelta nella scheda Audio si applica reinstallando l'app come aggiornamento, senza computer. Non ancora provata in auto.",
       "author": "xamul-it",
-      "url": "packages/0x000000E9-3.1.0-radio-lab.6-altro.zip",
-      "size": 831832,
-      "sha256": "28a143416cd7e4c45ab17f4ff9ad29674d5d0fced3ad6a1673ce78072c6a42af",
+      "url": "packages/0x000000E9-3.1.0-radio-lab.7-altro.zip",
+      "size": 834846,
+      "sha256": "b09ec38c1845171f78850823c9c848399cb7a8a1a8093ebc59413c5237633a4a",
       "ihu": [
         "3.2"
       ],
       "versions": [
+        {
+          "id": "0x000000E9",
+          "name": "Android Auto+ Radio Lab",
+          "version": "3.1.0-radio-lab.6-altro",
+          "versionCode": 47,
+          "summary": "Categoria Altro. Pulsante Esci nelle pagine Settings e Audio. La categoria scelta nella scheda Audio è scritta subito dall'app. Nessun servizio all'avvio dell'auto e nessuna richiesta di schermo intero all'avvio. Non ancora provata in auto.",
+          "author": "xamul-it",
+          "url": "packages/0x000000E9-3.1.0-radio-lab.6-altro.zip",
+          "size": 831832,
+          "sha256": "28a143416cd7e4c45ab17f4ff9ad29674d5d0fced3ad6a1673ce78072c6a42af",
+          "ihu": [
+            "3.2"
+          ]
+        },
         {
           "id": "0x000000E9",
           "name": "Android Auto+ Radio Lab",
