@@ -1,7 +1,7 @@
 # Android Auto+ Radio Lab — experimental IHU 3.2 app
 
-This experiment, based on upstream commit `3da3109`, defaults to category 0
-and declines music focus instead of requesting the entertainment output.
+This experiment, based on upstream commit `3da3109`, defaults to category 3
+(other). It declines music focus instead of requesting the entertainment output.
 Guidance and voice requests try the infotainment output. The original code mixes
 both voice streams there. It is not yet known whether the phone sends calls and
 guidance with compatible focus requests, or whether the unit grants the output
@@ -20,24 +20,27 @@ RADIO_LAB_CATEGORY=2 RADIO_LAB_AUDIO_PRIORITY=3 python build.py package
 `RADIO_LAB_CATEGORY` independently chooses application category: 0 navigation,
 1 media, 2 telephone, 3 other. The Audio page can change the installed app's
 category, and shows the manifest and Sensus startup values. Choosing a category
-asks for confirmation ("Restart the program?"); on confirmation the manifest is
-written, Radio Lab asks QtArbiter to open it again (`RequestActivateQtApplication`
-for 0xE9, the call Homebrew's "Open" uses; logged as `[view] restart: QtArbiter
-answered N`), and the program exits. It is not known yet whether QtArbiter accepts
-a request from an app that is still running, or starts a second copy. It writes one byte in the existing UTF-16LE
-manifest after validating it. A failed write must be investigated before
-relying on the chosen category.
+asks for confirmation; on **Save** the app packs its own folder into a zip, with
+that category in the copy of `ManifestFile.ini` and `ApplicationVersion` one
+higher, and asks QtArbiter to install it as an update (`src/repack.c`). The
+installed files are not written to. QtArbiter closes the app; if it does not
+take the package within 20 s, the page says so and nothing has changed. The log
+lines start with `[repack]`. Releases are numbered in steps of ten, so that the
+numbers made this way stay below the next one: up to nine changes per release.
 
-**Working thesis (not yet verified on a car):** Sensus reads `ApplicationCategory`
-at two moments: when Sensus starts, and when an app starts. Sensus places the app
-in the zone of the category it reads, and the app does not appear in the home
-menu for a category other than 3 (Altro). So the app sets its own category back
-to 3 at every start, after Sensus has read it (`src/shell.cpp`, `shell_start`).
-Then the next start of Sensus lists the app again. The intended use of Navi is:
-choose it, confirm, start the app: Sensus reads Navi and opens the app in the
-navigation zone; the app then writes 3 back. What remains to verify in a car:
-that the menu at the next Sensus start shows the app under Altro, and that the
-app opened through Navi stays in the navigation zone.
+`python tests/repack_test.py` checks the zip on a PC. **Not yet verified on a
+car:** that QtArbiter takes a package an app made itself, that it does so for an
+app in a tile, and that the app then appears in the chosen category.
+
+**Exit.** From `.6` the Settings and Audio pages have an **Esci** button that
+ends the program (`QCoreApplication::quit`). Not yet tried in a car, nor is it
+known whether the unit opens the app again by itself.
+
+**Start with the car.** From `.5` the package for 3.2 names no service. The app
+does not ask for full screen when the car starts or wakes it. The unit itself
+may still put back, collapsed, the app that had the tile.
+`python build.py package start-with-car` still adds the service.
+
 The Log page has a button **Copy logs to USB**: it copies every shared log file of
 the app (`\HDD3\homebrew\logs\AAProdigyRadioLab\*.log`: view.log and the numbered ones)
 into `\UHnn\AAProdigyRadioLab\` on each stick. Nothing is deleted on the stick or in the unit.

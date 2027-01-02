@@ -7,6 +7,9 @@
  * meta-object written out by hand below (what moc would generate for a class with seven slots). */
 #include "view.h"
 #include "graph30.h"
+extern "C" {
+#include "repack.h"
+}
 extern "C" int clusterout_held(void);
 extern "C" void clusterout_dare(void);                  /* clusterout.c */
 
@@ -203,6 +206,17 @@ static void request_restart(void)
   LOG("[view] restart: QtArbiter answered %d (0 = accepted)", call.result);
 }
 
+  /* The Exit button: ends the event loop, and main.cpp then gives everything back as usual. Looked up by name, so that a
+   * unit without it still starts the app. */
+  static void quit_app()
+  {
+    HANDLE core = LoadLibraryW(L"Qt5Core.dll");
+    void (*quit)(void) = core ? (void (*)(void))GetProcAddressW(core, L"?quit@QCoreApplication@@SAXXZ") : 0;
+    if (!quit) { LOG("[view] exit: Qt5Core.dll has no QCoreApplication::quit"); return; }
+    LOG("[view] exit asked for");
+    quit();
+  }
+
   /* command(int what, int value) of main.qml */
   void onCommand(void **a)
   {
@@ -227,11 +241,12 @@ static void request_restart(void)
     case 16: if (v < 0 || v > 1) return; g_set.radio_guidance = v; break;
     case 17:
       if (v < 0 || v > 3) return;
-      set("categoryWrite", lab_manifest_set_category(v) ? 1 : -1);
-      showSettings();
+      repack_start(v);                                   /* an update of itself with that category: repack.c */
+      set("categoryUpdate", repack_state());
       return;
     case 18: if (v < 0 || v > 1) return; g_set.music_share = v; break;
     case 19: request_restart(); return;
+    case 21: quit_app(); return;
     case 20: { wchar_t t[200]; log_copy_to_sticks(t, 200); char a[400]; int k = 0; while (t[k] && k < 399) { a[k] = t[k] < 128 ? (char)t[k] : '?'; k++; } a[k] = 0; set("stickStatus", a); return; }
     case 13: if (pages != (v != 0)) { pages = v != 0; LOG("[view] %s", pages ? "the pages, with the phone's picture put away" : "back to the phone's picture"); set("pages", pages); show(); } return;
     case 10: if (v == AA_KEY_PLAY_PAUSE || v == AA_KEY_NEXT || v == AA_KEY_PREVIOUS) session_key(v); return;
@@ -270,12 +285,11 @@ static void request_restart(void)
     return true;
   }
 
-  /* the car has started the app, or woken it: see fullByItself */
+  /* the car has started the app, or woken it: it stays as the unit puts it, full screen is not asked for */
   void startedByCar(const char *why)
   {
-    LOG("[view] %s: full screen by itself is %s", why, g_set.full ? "on" : "off");
-    by_car = true; done = opened = false; asked_closed = asked_open = 0;
-    since = at_since = beats;
+    LOG("[view] %s: full screen is not asked for", why);
+    done = true;
   }
 
   /* the QML is there: show the window if the unit already gave the app its place */
@@ -382,7 +396,7 @@ private:
   void onBeat()
   {
     if (allowed && shown == 1 && seen != video_pictures) { seen = video_pictures; view->quickWindow()->update(); }
-    if (beats % 10 == 0) news();
+    if (beats % 10 == 0) { news(); set("categoryUpdate", repack_state()); }
     if (beats % 25 == 0) { set("audioManifest", sound_priority_manifest); set("audioReported", sound_priority_reported); }
     if (beats % 5 == 0) permit_beat();
     if (beats % 50 == 0) slept();
@@ -582,10 +596,6 @@ AutoShell *shell_start(QQuickView *view)
     SystemUI_StartUpInfo st = sysui->requestGetStartUpInformation();
     category_startup = st.appCategory <= 3 ? (int)st.appCategory : -1;
     LOG("[view] start-up info: resume=%u category=%u audio=%u", st.isResume, st.appCategory, st.audioPriority);
-    {                                                   /* Sensus reads the manifest at its own start and at this one. Back to Altro now, so that the next start of Sensus lists the app */
-      int now = lab_manifest_value("ApplicationCategory");
-      if (now >= 0 && now != 3) { int ok = lab_manifest_set_category(3); LOG("[view] manifest category was %d: set to 3 (Altro) for the next start of Sensus, %s", now, ok ? "done" : "failed"); }
-    }
     if (st.isResume & 0xFF) shell->startedByCar("started by the car");      /* one byte; the others are not set by the unit */
     sysui->requestSwitchImageOperationOnTile(true);
   }

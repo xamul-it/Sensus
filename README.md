@@ -10,6 +10,8 @@ L'ID `0xE9` è provvisorio: verificare che sia libero sulla propria unità prima
 
 ## Android Auto+ Radio Lab
 
+Versione corrente: `3.1.0-radio-lab.7-altro` (categoria Altro), non ancora provata in auto.
+
 Sorgente in [source/AndroidAutoPlus-RadioLab](source/AndroidAutoPlus-RadioLab), documentazione di ripresa in [source/RIPRESA-AndroidAutoPlus-RadioLab.md](source/RIPRESA-AndroidAutoPlus-RadioLab.md). Il codice è anche nel fork [xamul-it/SensusAndroidAutoPlus@radio-lab](https://github.com/xamul-it/SensusAndroidAutoPlus/tree/radio-lab).
 
 Il sorgente in questo repository può essere avanti al fork: verificare gli SHA prima di ricostruire o pubblicare una build.

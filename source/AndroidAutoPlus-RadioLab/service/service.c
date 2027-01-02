@@ -21,7 +21,7 @@
 #include "../ihu/thread.h"
 
 enum { CONNECTED = 0x80002024u, RESET = 0x00222008u, ROUND = 250 };
-static wchar_t data[300];
+static wchar_t data[300], pkg[260];                     /* pkg: the package folder, with its \\ */
 static HANDLE aoa = INVALID_HANDLE_VALUE, events[3], held, ours, burnt;    /* burnt: set when an earlier reset has gone wrong */
 static int take_over = 1, from_car_start;
 
@@ -197,6 +197,7 @@ int ihu_main(void)
   if (n > 0) n--;
   while (n > 0 && me[n - 1] != L'\\') n--;
   me[n] = 0;
+  wsprintfW(pkg, L"%s", me);
   wsprintfW(data, L"%sdata", me);
   CreateDirectoryW(data, 0);
   wsprintfW(data, L"%sdata\\logs", me);
